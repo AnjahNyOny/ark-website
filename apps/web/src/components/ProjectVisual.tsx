@@ -42,6 +42,23 @@ export function ProjectVisual({ kind }: { kind: VisualKind }) {
           <line x1="60" y1="110" x2="260" y2="110" strokeDasharray="2 6" strokeOpacity="0.35" />
         </>
       )}
+      {kind === "studio" && (
+        <>
+          <rect x="64" y="42" width="192" height="106" rx="2" strokeOpacity="0.35" />
+          <line x1="64" y1="168" x2="256" y2="168" strokeOpacity="0.25" />
+          <line x1="94" y1="168" x2="188" y2="168" stroke="#D6C7AE" />
+          <circle cx="188" cy="168" r="3.5" fill="#D6C7AE" stroke="none" />
+          <path d="M108 95h18l10-22 14 44 12-30 10 8h40" stroke="#D6C7AE" />
+        </>
+      )}
+      {kind === "acoustic" && (
+        <>
+          <circle cx="160" cy="110" r="64" strokeOpacity="0.28" />
+          <circle cx="160" cy="110" r="44" stroke="#D6C7AE" strokeDasharray="4 5" />
+          <circle cx="160" cy="110" r="22" />
+          <circle cx="160" cy="110" r="4" fill="#D6C7AE" stroke="none" />
+        </>
+      )}
     </svg>
   );
 }

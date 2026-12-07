@@ -1,7 +1,7 @@
 import { demos as demosTable, desc, eq, getDb, projects as projectsTable } from "@ark/db";
 import type { Lang } from "./i18n";
 
-export type VisualKind = "keystone" | "wave" | "lattice" | "orbit";
+export type VisualKind = "keystone" | "wave" | "lattice" | "orbit" | "studio" | "acoustic";
 
 export interface SiteProject {
   slug: string;
@@ -96,8 +96,53 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
     visual: "lattice",
   },
   {
-    slug: "avadio",
+    slug: "doobleo",
     code: "03",
+    title: "Doobleo",
+    year: "2026",
+    category: { en: "Real-Time Audio · Video", fr: "Doublage Temps Réel" },
+    summary: {
+      en: "Collaborative film dubbing in real time — record live voices with friends and export the mixed video.",
+      fr: "Doublage collaboratif en temps réel — enregistre tes voix entre amis et exporte la vidéo mixée.",
+    },
+    idea: {
+      en: "Redub iconic film scenes together without touching a timeline editor. Join a room, record tracks live, and let the pipeline mix and render the final clip.",
+      fr: "Redoubler des scènes cultes ensemble sans logiciel de montage. On rejoint une salle, on enregistre en direct, et le pipeline mixe et exporte la vidéo finale.",
+    },
+    craft: {
+      en: "Built on Nuxt 3, Socket.io real-time rooms, WaveSurfer waveforms, Drizzle/Postgres, S3 presigned storage, and automated FFmpeg mixing.",
+      fr: "Construit sur Nuxt 3, salons temps réel Socket.io, formes d'onde WaveSurfer, Drizzle/Postgres, stockage S3 et mixage FFmpeg automatisé.",
+    },
+    stack: ["Nuxt", "Socket.io", "FFmpeg", "Postgres"],
+    status: "live",
+    repoUrl: "https://github.com/AnjahNyOny/doobleo",
+    visual: "studio",
+  },
+  {
+    slug: "henoy",
+    code: "04",
+    title: "Henoy",
+    year: "2026",
+    category: { en: "Native Apple · Music", fr: "App Musicale · Apple" },
+    summary: {
+      en: "Quiet native music application built for Apple devices, backed by a dedicated API.",
+      fr: "Application musicale native pour l'écosystème Apple, adossée à sa propre API.",
+    },
+    idea: {
+      en: "Listening without feed fatigue. Henoy focuses on intentional playback, clean audio architecture, and native Swift ergonomics.",
+      fr: "Écouter sans le bruit des flux algorithmiques. Henoy mise sur une lecture intentionnelle, une architecture audio propre et l'ergonomie native Swift.",
+    },
+    craft: {
+      en: "Monorepo pairing a native Swift client with a lightweight Node TypeScript backend. Currently in active development.",
+      fr: "Monorepo réunissant un client natif Swift et un backend Node TypeScript léger. Actuellement en développement actif.",
+    },
+    stack: ["Swift", "Apple", "Node.js", "TypeScript"],
+    status: "building",
+    visual: "acoustic",
+  },
+  {
+    slug: "avadio",
+    code: "05",
     title: "Avadio",
     year: "2026",
     category: { en: "Audio Multiplayer Game", fr: "Jeu Audio Multijoueur" },
@@ -121,7 +166,7 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
   },
   {
     slug: "sacred-timeline",
-    code: "04",
+    code: "06",
     title: "Sacred Timeline",
     year: "2026",
     category: { en: "Tracker · Archive", fr: "Tracker · Archive" },
@@ -322,7 +367,7 @@ export const NOW_ITEMS: { date: string; text: Record<Lang, string> }[] = [
   },
 ];
 
-const VISUALS: VisualKind[] = ["keystone", "lattice", "wave", "orbit"];
+const VISUALS: VisualKind[] = ["keystone", "lattice", "studio", "acoustic", "wave", "orbit"];
 
 /**
  * Lit les projets depuis Postgres si DATABASE_URL est configuré et contient des lignes,
