@@ -1,0 +1,49 @@
+.hero {
+  min-height: calc(100svh - 69px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  padding: var(--pad);
+}
+
+.mark {
+  width: min(400px, 58vw);
+  line-height: 0;
+}
+
+.mark svg {
+  width: 100%;
+  height: auto;
+}
+
+.tag {
+  margin: 0;
+  color: var(--ark-stone);
+  font-size: clamp(16px, 1.4vw, 19px);
+}
+
+.status {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--ark-mute);
+}
+
+/* Le seul rouge de la page */
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}

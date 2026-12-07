@@ -1,0 +1,27 @@
+{
+  "name": "ark",
+  "private": true,
+  "packageManager": "pnpm@10.34.9",
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild", "sharp"]
+  },
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=@ark/web",
+    "build": "turbo run build",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "db:up": "docker compose up -d db",
+    "db:down": "docker compose down",
+    "db:generate": "pnpm --filter @ark/db generate",
+    "db:migrate": "pnpm --filter @ark/db migrate",
+    "db:studio": "pnpm --filter @ark/db studio"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "turbo": "^2.11.14",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,28 @@
+/* Ark — design tokens (source : brand/persona.md, brand/logo/README.md) */
+:root {
+  /* Couleurs */
+  --ark-ink: #0e0e0e;      /* Noir encre — fonds, 60 % */
+  --ark-paper: #f4f2ee;    /* Blanc cassé — texte sur noir, 25 % */
+  --ark-stone: #d6c7ae;    /* Beige sable — détails, 10 % */
+  --ark-red: #c1121f;      /* Rouge Ark — un seul accent par vue, 5 %. Jamais sur le logo. */
+  --ark-mute: #8e8a83;
+  --ark-surface: #151514;
+  --ark-line: rgba(244, 242, 238, 0.12);
+  --ark-hair: rgba(244, 242, 238, 0.08);
+
+  /* Rôles */
+  --bg: var(--ark-ink);
+  --fg: var(--ark-paper);
+  --accent: var(--ark-red);
+
+  /* Typo (variables injectées par next/font dans apps/web) */
+  --font-display: var(--font-space-grotesk), system-ui, sans-serif;
+  --font-body: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Espacements */
+  --pad: clamp(20px, 4.5vw, 64px);
+  --maxw: 1440px;
+
+  color-scheme: dark;
+}
