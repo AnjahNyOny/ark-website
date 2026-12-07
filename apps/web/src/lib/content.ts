@@ -1,7 +1,15 @@
 import { demos as demosTable, desc, eq, getDb, projects as projectsTable } from "@ark/db";
 import type { Lang } from "./i18n";
 
-export type VisualKind = "keystone" | "wave" | "lattice" | "orbit" | "studio" | "acoustic" | "cinema";
+export type AppMarkId =
+  | "alarobia"
+  | "doobleo"
+  | "henoy"
+  | "jereo"
+  | "sacred-timeline"
+  | "madapoly"
+  | "knighty"
+  | "lalao";
 
 export interface SiteProject {
   slug: string;
@@ -16,7 +24,7 @@ export interface SiteProject {
   status: "live" | "building" | "archived";
   liveUrl?: string | null;
   repoUrl?: string | null;
-  visual: VisualKind;
+  visual: AppMarkId;
 }
 
 export interface SiteDemo {
@@ -28,6 +36,7 @@ export interface SiteDemo {
   summary: Record<Lang, string>;
   url?: string | null;
   status: "live" | "building";
+  mark: AppMarkId;
 }
 
 export interface SiteNote {
@@ -69,7 +78,7 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
     status: "live",
     liveUrl: "https://alarobia.vercel.app",
     repoUrl: "https://github.com/AnjahNyOny/alarobia",
-    visual: "keystone",
+    visual: "alarobia",
   },
   {
     slug: "doobleo",
@@ -92,7 +101,7 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
     stack: ["Nuxt", "Socket.io", "FFmpeg", "Postgres"],
     status: "live",
     repoUrl: "https://github.com/AnjahNyOny/doobleo",
-    visual: "studio",
+    visual: "doobleo",
   },
   {
     slug: "henoy",
@@ -114,7 +123,7 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
     },
     stack: ["Swift", "AVPlayer", "Node.js", "SQLite"],
     status: "building",
-    visual: "acoustic",
+    visual: "henoy",
   },
   {
     slug: "jereo",
@@ -136,7 +145,7 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
     },
     stack: ["WebRTC", "Vue 3", "Node.js", "Coturn", "SQLite"],
     status: "live",
-    visual: "cinema",
+    visual: "jereo",
   },
   {
     slug: "sacred-timeline",
@@ -159,7 +168,7 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
     stack: ["Vue", "TypeScript", "Pinia", "Supabase"],
     status: "live",
     repoUrl: "https://github.com/AnjahNyOny/marvel",
-    visual: "orbit",
+    visual: "sacred-timeline",
   },
 ];
 
@@ -176,6 +185,7 @@ export const FALLBACK_DEMOS: SiteDemo[] = [
     },
     url: "https://madapoly.com",
     status: "live",
+    mark: "madapoly",
   },
   {
     slug: "knighty",
@@ -189,6 +199,7 @@ export const FALLBACK_DEMOS: SiteDemo[] = [
     },
     url: "https://knighty-alpha.vercel.app",
     status: "live",
+    mark: "knighty",
   },
   {
     slug: "lalao",
@@ -202,6 +213,7 @@ export const FALLBACK_DEMOS: SiteDemo[] = [
     },
     url: "https://lalao.anjahnyony.com",
     status: "live",
+    mark: "lalao",
   },
 ];
 
@@ -328,7 +340,14 @@ export const NOW_ITEMS: { date: string; text: Record<Lang, string> }[] = [
   },
 ];
 
-const VISUALS: VisualKind[] = ["keystone", "lattice", "studio", "acoustic", "cinema", "wave", "orbit"];
+const PROJECT_MARKS: AppMarkId[] = ["alarobia", "doobleo", "henoy", "jereo", "sacred-timeline"];
+const DEMO_MARKS: AppMarkId[] = ["madapoly", "knighty", "lalao"];
+
+function pickMark(slug: string, fallbackList: AppMarkId[], index: number): AppMarkId {
+  const all: AppMarkId[] = [...PROJECT_MARKS, ...DEMO_MARKS];
+  if (all.includes(slug as AppMarkId)) return slug as AppMarkId;
+  return fallbackList[index % fallbackList.length] ?? "alarobia";
+}
 
 /**
  * Lit les projets depuis Postgres si DATABASE_URL est configuré et contient des lignes,
@@ -357,7 +376,7 @@ export async function getProjects(): Promise<SiteProject[]> {
       status: r.status === "archived" ? "archived" : r.status === "building" ? "building" : "live",
       liveUrl: r.liveUrl,
       repoUrl: r.repoUrl,
-      visual: VISUALS[i % VISUALS.length] ?? "keystone",
+      visual: pickMark(r.slug, PROJECT_MARKS, i),
     }));
   } catch {
     return FALLBACK_PROJECTS;
@@ -384,6 +403,7 @@ export async function getDemos(): Promise<SiteDemo[]> {
       summary: { en: r.summary ?? "", fr: r.summary ?? "" },
       url: r.url,
       status: r.status === "building" ? "building" : "live",
+      mark: pickMark(r.slug, DEMO_MARKS, i),
     }));
   } catch {
     return FALLBACK_DEMOS;

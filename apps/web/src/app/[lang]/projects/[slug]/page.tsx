@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AppMark } from "@/components/AppMarks";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { getProjectBySlug } from "@/lib/content";
 import { COPY, isLang } from "@/lib/i18n";
@@ -25,8 +26,17 @@ export default async function ProjectDetailPage({
       <span className={styles.kicker}>
         {project.code} · {project.category[lang]}
       </span>
-      <h1 className={styles.title}>{project.title}</h1>
-      <p className={styles.lead}>{project.summary[lang]}</p>
+      <div className={styles.titleRow}>
+        <span className={styles.titleBadge}>
+          <AppMark id={project.visual} />
+        </span>
+        <h1 className={styles.title} style={{ marginBottom: 0 }}>
+          {project.title}
+        </h1>
+      </div>
+      <p className={styles.lead} style={{ marginTop: 18 }}>
+        {project.summary[lang]}
+      </p>
 
       <div className={styles.specGrid}>
         <div className={styles.specCell}>

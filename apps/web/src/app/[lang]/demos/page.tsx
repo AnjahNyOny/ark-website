@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { AppMark } from "@/components/AppMarks";
 import { getDemos } from "@/lib/content";
 import { COPY, isLang } from "@/lib/i18n";
 import styles from "../subpage.module.css";
@@ -20,11 +21,17 @@ export default async function DemosPage({ params }: { params: Promise<{ lang: st
         {demos.map((d) => {
           const content = (
             <>
-              <span className={styles.code}>{d.code}</span>
+              <span className={styles.demoId}>
+                <span className={styles.demoIcon}>
+                  <AppMark id={d.mark} />
+                </span>
+                <span className={styles.code}>{d.code}</span>
+              </span>
               <h2 className={styles.rowTitle}>{d.title}</h2>
               <p className={styles.rowDesc}>{d.summary[lang]}</p>
               <span className={styles.meta}>
                 {d.runtime} · {COPY.status[d.status][lang]}
+                {d.kind === "external" && d.url ? " ↗" : ""}
               </span>
             </>
           );

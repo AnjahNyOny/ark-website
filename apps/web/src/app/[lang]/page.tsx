@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { AppMark } from "@/components/AppMarks";
 import { CosmosHero, CosmosManifesto } from "@/components/CosmosHero";
 import { ProjectVisual } from "@/components/ProjectVisual";
 import { SocialCircles } from "@/components/SocialCircles";
@@ -73,19 +74,26 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
           {demos.map((d) => {
             const href = d.kind === "external" && d.url ? d.url : `/${lang}/demos`;
             const isExt = d.kind === "external" && Boolean(d.url);
-            return isExt ? (
-              <a key={d.slug} href={href} target="_blank" rel="noopener noreferrer" className={styles.editorialRow}>
-                <span className={styles.rowNum}>{d.code}</span>
+            const inner = (
+              <>
+                <span className={styles.demoId}>
+                  <span className={styles.demoIcon}>
+                    <AppMark id={d.mark} />
+                  </span>
+                  <span className={styles.rowNum}>{d.code}</span>
+                </span>
                 <h3 className={styles.rowTitle}>{d.title}</h3>
                 <p className={styles.rowDesc}>{d.summary[lang]}</p>
-                <span className={styles.rowMeta}>{d.runtime} ↗</span>
+                <span className={styles.rowMeta}>{d.runtime}{isExt ? " ↗" : ""}</span>
+              </>
+            );
+            return isExt ? (
+              <a key={d.slug} href={href} target="_blank" rel="noopener noreferrer" className={styles.editorialRow}>
+                {inner}
               </a>
             ) : (
               <Link key={d.slug} href={href} className={styles.editorialRow}>
-                <span className={styles.rowNum}>{d.code}</span>
-                <h3 className={styles.rowTitle}>{d.title}</h3>
-                <p className={styles.rowDesc}>{d.summary[lang]}</p>
-                <span className={styles.rowMeta}>{d.runtime}</span>
+                {inner}
               </Link>
             );
           })}
