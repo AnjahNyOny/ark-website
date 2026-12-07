@@ -1,7 +1,7 @@
 import { demos as demosTable, desc, eq, getDb, projects as projectsTable } from "@ark/db";
 import type { Lang } from "./i18n";
 
-export type VisualKind = "keystone" | "wave" | "lattice" | "orbit" | "studio" | "acoustic";
+export type VisualKind = "keystone" | "wave" | "lattice" | "orbit" | "studio" | "acoustic" | "cinema";
 
 export interface SiteProject {
   slug: string;
@@ -125,24 +125,46 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
     year: "2026",
     category: { en: "Native Apple · Music", fr: "App Musicale · Apple" },
     summary: {
-      en: "Quiet native music application built for Apple devices, backed by a dedicated API.",
-      fr: "Application musicale native pour l'écosystème Apple, adossée à sa propre API.",
+      en: "Personal native music player for iPhone and Mac — unified library, lyrics, zero server-side audio relay.",
+      fr: "Lecteur musical natif pour iPhone et Mac — bibliothèque unifiée, paroles et lecture directe sur l'appareil.",
     },
     idea: {
-      en: "Listening without feed fatigue. Henoy focuses on intentional playback, clean audio architecture, and native Swift ergonomics.",
-      fr: "Écouter sans le bruit des flux algorithmiques. Henoy mise sur une lecture intentionnelle, une architecture audio propre et l'ergonomie native Swift.",
+      en: "Listening without feed fatigue or platform lock-in. Henoy keeps stream resolution strictly on-device with AVPlayer while syncing library metadata and lyrics cleanly.",
+      fr: "Écouter sans fatigue algorithmique ni dépendance fermée. Henoy résout les flux uniquement sur l'appareil via AVPlayer tout en synchronisant bibliothèque et paroles.",
     },
     craft: {
-      en: "Monorepo pairing a native Swift client with a lightweight Node TypeScript backend. Currently in active development.",
-      fr: "Monorepo réunissant un client natif Swift et un backend Node TypeScript léger. Actuellement en développement actif.",
+      en: "Monorepo pairing a native Swift client with a frugal Node 26 + SQLite API engineered with strict API quota guards and minimal memory footprint.",
+      fr: "Monorepo associant un client natif Swift à une API frugale en Node 26 et SQLite, conçue avec garde-fous de quotas et empreinte mémoire minimale.",
     },
-    stack: ["Swift", "Apple", "Node.js", "TypeScript"],
+    stack: ["Swift", "AVPlayer", "Node.js", "SQLite"],
     status: "building",
     visual: "acoustic",
   },
   {
-    slug: "avadio",
+    slug: "jereo",
     code: "05",
+    title: "Jereo",
+    year: "2026",
+    category: { en: "WebRTC · Watch Together", fr: "WebRTC · Cinéma à deux" },
+    summary: {
+      en: "Low-bandwidth peer-to-peer video call built to watch films together across long distances.",
+      fr: "Appel vidéo pair-à-pair bas débit conçu pour regarder un film à deux à distance.",
+    },
+    idea: {
+      en: "Standard video calls choke on modest laptops and metered 4G links. Jereo prioritizes clear image at minimal bitrate, Picture-in-Picture camera overlay, and live data-usage tracking.",
+      fr: "Les appels classiques saturent sur matériel modeste et connexion 4G limitée. Jereo privilégie la netteté au plus bas débit, l'incrustation caméra Picture-in-Picture et le suivi de consommation en direct.",
+    },
+    craft: {
+      en: "Custom WebRTC perfect negotiation in Vue 3, tuned Opus SDP parameters, Document Picture-in-Picture, real-time getStats telemetry, self-hosted Coturn TURN server, and Node WebSocket signaling.",
+      fr: "Cœur WebRTC sur mesure en Vue 3 (perfect negotiation), réglage fin SDP Opus, Document Picture-in-Picture, télémétrie getStats en direct, relais Coturn auto-hébergé et signalisation Node WebSocket.",
+    },
+    stack: ["WebRTC", "Vue 3", "Node.js", "Coturn", "SQLite"],
+    status: "live",
+    visual: "cinema",
+  },
+  {
+    slug: "avadio",
+    code: "06",
     title: "Avadio",
     year: "2026",
     category: { en: "Audio Multiplayer Game", fr: "Jeu Audio Multijoueur" },
@@ -166,7 +188,7 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
   },
   {
     slug: "sacred-timeline",
-    code: "06",
+    code: "07",
     title: "Sacred Timeline",
     year: "2026",
     category: { en: "Tracker · Archive", fr: "Tracker · Archive" },
@@ -367,7 +389,7 @@ export const NOW_ITEMS: { date: string; text: Record<Lang, string> }[] = [
   },
 ];
 
-const VISUALS: VisualKind[] = ["keystone", "lattice", "studio", "acoustic", "wave", "orbit"];
+const VISUALS: VisualKind[] = ["keystone", "lattice", "studio", "acoustic", "cinema", "wave", "orbit"];
 
 /**
  * Lit les projets depuis Postgres si DATABASE_URL est configuré et contient des lignes,

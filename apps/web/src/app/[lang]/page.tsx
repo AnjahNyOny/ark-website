@@ -35,7 +35,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         </div>
 
         <div className={styles.gallery}>
-          {projects.slice(0, 6).map((p, idx) => (
+          {projects.map((p, idx) => (
             <Link
               key={p.slug}
               href={`/${lang}/projects/${p.slug}`}

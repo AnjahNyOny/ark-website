@@ -59,6 +59,14 @@ export function ProjectVisual({ kind }: { kind: VisualKind }) {
           <circle cx="160" cy="110" r="4" fill="#D6C7AE" stroke="none" />
         </>
       )}
+      {kind === "cinema" && (
+        <>
+          <rect x="44" y="48" width="164" height="106" rx="2" strokeOpacity="0.45" />
+          <rect x="190" y="106" width="86" height="66" rx="2" fill="#0E0E0E" stroke="#D6C7AE" />
+          <circle cx="233" cy="139" r="14" strokeOpacity="0.6" />
+          <line x1="64" y1="134" x2="170" y2="134" strokeDasharray="2 5" strokeOpacity="0.35" />
+        </>
+      )}
     </svg>
   );
 }
