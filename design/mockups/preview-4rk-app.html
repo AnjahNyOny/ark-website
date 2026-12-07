@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ark</title>
+<meta name="description" content="Built in silence.">
+<meta property="og:title" content="Ark">
+<meta property="og:description" content="Built in silence.">
+<meta property="og:url" content="https://4rk.app/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://4rk.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@by4rk">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="theme-color" content="#0E0E0E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE   few words, long pauses; a quiet gallery after dark
+   IDEA    an exhibition hall entered through an arch: every piece of work is shown inside an arch window
+   PICTURE the keystone wordmark drawing itself (Le Tour), then arch windows holding the work
+   COLOUR  #0E0E0E night, #F4F2EE paper, #D6C7AE sand as the one warm field, #C1121F as a single live dot
+   TYPE    Inter Tight 300/400/500, thin like the ΛRK strokes
+   LAYOUT  full-height hero, three arch windows, one sand band, contact; nothing else */
+:root{color-scheme:dark;--bg:#0E0E0E;--ink:#F4F2EE;--mute:#8E8A83;--sand:#D6C7AE;--line:rgba(244,242,238,.12);--red:#C1121F;--win:#161615}
+:root[data-theme=light]{color-scheme:light;--bg:#F4F2EE;--ink:#0E0E0E;--mute:#6B675F;--line:rgba(14,14,14,.14);--win:#E9E5DD}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 17px/1.6 "Inter Tight",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+a:focus-visible,button:focus-visible{outline:1px solid var(--sand);outline-offset:4px}
+.band{padding:clamp(56px,9vw,140px) max(6vw,20px)}
+.wrap{max-width:1240px;margin:0 auto}
+h2{font-weight:400;font-size:clamp(32px,4.4vw,52px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:18px max(6vw,20px);background:linear-gradient(var(--bg) 40%,transparent)}
+nav .sym{display:block;width:26px;height:26px;color:var(--ink)}
+nav ul{display:flex;gap:clamp(18px,3vw,36px);margin:0;padding:0;list-style:none;font-size:15px}
+nav ul a{color:var(--mute);transition:color .3s;padding:10px 0}
+nav ul a:hover{color:var(--ink)}
+
+/* hero */
+.hero{min-height:100svh;display:grid;place-items:center;align-content:center;gap:clamp(24px,4vw,40px);text-align:center;position:relative}
+.mark{width:min(620px,78vw);aspect-ratio:352.4/136;color:var(--ink)}
+.mark svg{display:block;width:100%;height:100%;overflow:visible}
+.tag{margin:0;font-size:clamp(17px,1.6vw,20px);color:var(--sand);letter-spacing:.01em;opacity:0;transform:translateY(8px);transition:opacity 1.4s ease,transform 1.4s ease}
+.ready .tag{opacity:1;transform:none}
+.cue{position:absolute;bottom:32px;left:50%;width:1px;height:48px;background:linear-gradient(var(--mute),transparent);opacity:0;transition:opacity 1.4s 1s}
+.ready .cue{opacity:.7}
+
+/* work */
+.head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 32px;margin-bottom:clamp(36px,5vw,64px)}
+.head p{margin:0;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.piece{display:block}
+.win{position:relative;aspect-ratio:3/4;border-radius:999px 999px 0 0;background:radial-gradient(120% 80% at 50% 0%,rgba(214,199,174,.10),transparent 60%),var(--win);overflow:hidden;display:grid;place-items:center;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.win::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px var(--line)}
+.piece:hover .win{transform:translateY(-6px)}
+.win .tr{width:34%;color:var(--sand)}
+.win .tr svg{display:block;width:100%}
+.meta{display:flex;justify-content:space-between;gap:12px;margin-top:18px;font-size:15px}
+.meta b{font-weight:400}
+.meta span{color:var(--mute);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--red);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.25}}
+
+/* silence */
+.quiet{background:var(--sand);color:#0E0E0E}
+.quiet .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+.quiet h2{font-size:clamp(40px,6vw,80px);font-weight:300}
+.quiet p{margin:0;max-width:34em;color:#3A372F}
+.quiet p+p{margin-top:1em}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.mail{display:inline-block;margin-top:24px;font-size:clamp(24px,3vw,36px);font-weight:300;border-bottom:1px solid var(--line);padding-bottom:6px;transition:border-color .3s}
+.mail:hover{border-color:var(--sand)}
+.soc{list-style:none;margin:0;padding:0;align-self:end}
+.soc li{border-top:1px solid var(--line)}
+.soc li:last-child{border-bottom:1px solid var(--line)}
+.soc a{display:flex;justify-content:space-between;gap:16px;padding:14px 0;min-height:44px;color:var(--mute);transition:color .3s,padding .4s}
+.soc a:hover{color:var(--ink);padding-inline:8px}
+.soc a span:last-child{color:var(--ink)}
+
+footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px max(6vw,20px) 40px;color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
+footer svg{width:16px;height:16px;vertical-align:-3px;margin-right:10px;color:var(--ink)}
+
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.grid .piece:nth-child(3){display:none}.quiet .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.meta{flex-direction:column;gap:2px;font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.tag,.cue{transition:none}.dot{animation:none}.win{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <a href="#top" aria-label="Ark, home"><svg class="sym" viewBox="36 30 184 192" aria-hidden="true"><g fill="currentColor"><path d="M40 218V121.6A88 88 0 0 1 119.6 34V62.19A60 60 0 0 0 68 121.6V218Z"/><path d="M216 218V121.6A88 88 0 0 0 136.4 34V62.19A60 60 0 0 1 188 121.6V218Z"/></g></svg></a>
+  <ul><li><a href="#work">Work</a></li><li><a href="#contact">Contact</a></li></ul>
+</nav>
+
+<header class="band hero" id="top">
+  <h1 class="mark" id="mark" aria-label="Ark"></h1>
+  <p class="tag">Built in silence.</p>
+  <span class="cue" aria-hidden="true"></span>
+</header>
+
+<main>
+  <section class="band" id="work">
+    <div class="wrap">
+      <div class="head"><h2>Work</h2><p>Shown when ready.</p></div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="band quiet">
+    <div class="wrap">
+      <h2>Few words.<br>The work speaks.</h2>
+      <div>
+        <p>Things are made here from nothing, slowly, until they hold.</p>
+        <p>What leaves the room is finished. The rest stays inside.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Write.</h2>
+        <a class="mail" href="mailto:hello@4rk.app">hello@4rk.app</a>
+      </div>
+      <ul class="soc">
+        <li><a href="https://x.com/by4rk"><span>X</span><span>@by4rk</span></a></li>
+        <li><a href="https://www.instagram.com/by4rk"><span>Instagram</span><span>@by4rk</span></a></li>
+        <li><a href="https://www.youtube.com/@by4rk"><span>YouTube</span><span>@by4rk</span></a></li>
+        <li><a href="https://www.tiktok.com/@by4rk"><span>TikTok</span><span>@by4rk</span></a></li>
+        <li><a href="https://github.com/by4rk"><span>GitHub</span><span>by4rk</span></a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span><svg viewBox="36 30 184 192" aria-hidden="true"><g fill="currentColor"><path d="M40 218V121.6A88 88 0 0 1 119.6 34V62.19A60 60 0 0 0 68 121.6V218Z"/><path d="M216 218V121.6A88 88 0 0 0 136.4 34V62.19A60 60 0 0 1 188 121.6V218Z"/></g></svg>Ark, 2026</span>
+  <span>Built in silence.</span>
+</footer>
+
+<script>
+{
+/* Projects: replace these placeholders. img: path to an image shown inside the arch; url: link. */
+const WORK=[
+  {title:'Untitled',status:'In the making'},
+  {title:'Untitled',status:'In the making'},
+  {title:'Untitled',status:'In the making'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const E={io:t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,q4:t=>t<.5?8*t**4:1-(-2*t+2)**4/2};
+const cl=x=>Math.max(0,Math.min(1,x));
+const seg=(t,a,b,e=E.io)=>e(cl((t-a)/(b-a)));
+const L=(a,b,p)=>a+(b-a)*p;
+const f=n=>+n.toFixed(2);
+const PI=Math.PI,G=4.2,D0=Math.asin(G/45);
+const dash=(el,v)=>{el.style.strokeDasharray=`${el._L*v} ${el._L+4}`};
+const archD=(r,leg,g)=>{const h=f(-Math.sqrt(r*r-g*g));return `M${f(-r)} ${f(leg)}V0A${f(r)} ${f(r)} 0 0 1 ${-g} ${h}M${f(r)} ${f(leg)}V0A${f(r)} ${f(r)} 0 0 0 ${g} ${h}`};
+const arcD=(cx,cy,r,a0,a1)=>`M${f(cx+r*Math.cos(a0))} ${f(cy+r*Math.sin(a0))}A${f(r)} ${f(r)} 0 0 1 ${f(cx+r*Math.cos(a1))} ${f(cy+r*Math.sin(a1))}`;
+const W={AL:'M7 184V121.83A45 45 0 0 1 47.8 77.03',AR:'M97 184V121.83A45 45 0 0 0 56.2 77.03',RS:'M155 72V184',RL:'M190 131A26 26 0 0 1 216 157V184',KS:'M270 72V184'};
+const SYM=['M40 218V121.6A88 88 0 0 1 119.6 34V62.19A60 60 0 0 0 68 121.6V218Z','M216 218V121.6A88 88 0 0 0 136.4 34V62.19A60 60 0 0 1 188 121.6V218Z'];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* work grid */
+const grid=document.getElementById('grid');
+grid.innerHTML=WORK.map((w,i)=>{
+  const inner=w.img?`<img src="${esc(w.img)}" alt="" style="width:100%;height:100%;object-fit:cover">`:`<div class="tr" data-tr="${i}"></div>`;
+  const st=w.status?`<span><i class="dot"></i>${esc(w.status)}</span>`:`<span>${esc(w.year||'')}</span>`;
+  const tag=w.url?'a':'div';
+  return `<${tag} class="piece"${w.url?` href="${esc(w.url)}"`:''}><div class="win">${inner}</div><div class="meta"><b>${esc(w.title)}</b>${st}</div></${tag}>`;
+}).join('');
+const traces=[...grid.querySelectorAll('[data-tr]')].map((el,i)=>{
+  el.innerHTML=`<svg viewBox="36 30 184 192" aria-hidden="true"><g fill="currentColor" opacity=".16"><path d="${SYM[0]}"/><path d="${SYM[1]}"/></g><mask id="tm${i}" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><path d="M54 218V121.6A74 74 0 0 1 202 121.6V218" fill="none" stroke="#fff" stroke-width="32"/></mask><g fill="currentColor" mask="url(#tm${i})"><path d="${SYM[0]}"/><path d="${SYM[1]}"/></g></svg>`;
+  const m=el.querySelector('mask path');m._L=m.getTotalLength();return {m,off:i*.7};
+});
+const trace=(o,t)=>{const p=E.io(cl(t/2.2)),Ln=o.m._L,s=.32*Ln;o.m.style.strokeDasharray=`${s} ${Ln*2}`;o.m.style.strokeDashoffset=s-p*(Ln+s)};
+
+/* hero: "Le Tour" */
+const mark=document.getElementById('mark');
+mark.innerHTML=`<svg viewBox="-2 60 352.4 136" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="14">${Object.keys(W).map(k=>`<path data-k="${k}" d="${W[k]}"/>`).join('')}<path data-k="G"/><path data-k="Q1"/><path data-k="Q2"/></g></svg>`;
+const r={};mark.querySelectorAll('[data-k]').forEach(n=>{r[n.dataset.k]=n;if(n.getAttribute('d'))n._L=n.getTotalLength()});
+const DUR=4.6;
+function tour(t){
+  dash(r.AL,seg(t,0,1.2));dash(r.AR,seg(t,0,1.2));
+  const on=t>=1.2?1:0;r.G.style.opacity=on;r.Q1.style.opacity=on;r.Q2.style.opacity=on;
+  const m=seg(t,1.5,2.8,E.q4);
+  r.G.setAttribute('d',archD(L(45,26,m),L(62.17,35,m),G));
+  r.G.setAttribute('transform',`translate(${f(L(52,190,m))} ${f(L(121.83,105,m)-70*Math.sin(PI*m))}) rotate(${f(90*m)})`);
+  dash(r.RS,seg(t,2.5,3.2));dash(r.RL,seg(t,2.8,3.5));
+  const a=seg(t,3.2,4.4,E.q4),b=seg(t,3.35,4.55,E.q4);
+  const a0=PI+PI*a;r.Q1.setAttribute('d',arcD(L(52,285.4,a),L(121.83,72,a)-60*Math.sin(PI*a),L(45,56,a),a0,a0+PI/2-D0*(1-a)));
+  r.Q2.setAttribute('d',arcD(L(52,285.4,b),L(121.83,184,b)-60*Math.sin(PI*b),L(45,56,b),1.5*PI+D0*(1-b),2*PI));
+  dash(r.KS,seg(t,3.9,4.5));
+}
+const hero=document.querySelector('.hero');
+if(reduce){tour(DUR);hero.classList.add('ready');traces.forEach(o=>trace(o,1.1))}
+else{
+  let t0=null,done=false;
+  const tick=now=>{
+    if(t0===null)t0=now+300;
+    const t=Math.max(0,(now-t0)/1000);
+    if(!done){tour(Math.min(t,DUR));if(t>=DUR){done=true;hero.classList.add('ready')}}
+    traces.forEach(o=>trace(o,((now/1000+o.off)%3.2)));
+    requestAnimationFrame(tick);
+  };
+  tour(0);requestAnimationFrame(tick);
+}
+}
+</script>
+</body>
+</html>

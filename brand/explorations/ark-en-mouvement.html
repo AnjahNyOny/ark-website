@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ark en mouvement</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE hushed, a private screening of a mark
+   IDEA a studio motion reel: one screen, five takes
+   PICTURE the large stage playing the chosen animation, live and scrubbable
+   COLOUR brand night #0E0E0E, bone #F4F2EE ink, sand #D6C7AE for the quiet UI marks
+   TYPE Inter only, light hand
+   LAYOUT stage full width under a modest title, controls under it, five takes in a row; phone: stacked */
+:root{color-scheme:dark;--bg:#0E0E0E;--ink:#F4F2EE;--mute:#8E8A83;--line:#2A2826;--panel:#141312;--sand:#D6C7AE;--g:#0E0E0E;--gi:#F4F2EE}
+body.g-light{--g:#F4F2EE;--gi:#0E0E0E}
+body.g-sand{--g:#D6C7AE;--gi:#0E0E0E}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px);max-width:1320px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 32px;padding-bottom:0}
+h1{font-weight:500;font-size:clamp(30px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0}
+header p{margin:0;color:var(--mute);max-width:46ch}
+.stage{position:relative;width:100%;aspect-ratio:16/9;max-height:64vh;background:var(--g);color:var(--gi);border:1px solid var(--line);overflow:hidden;transition:background .4s,color .4s}
+.stage svg,.mini svg{position:absolute;overflow:visible}
+.stage svg{inset:22% 20%;width:60%;height:56%}
+.stage .cap{position:absolute;left:20px;bottom:16px;font-size:14px;color:color-mix(in srgb,var(--gi) 55%,var(--g))}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-top:14px}
+.ctl button,.grd button{font:500 15px Inter,system-ui,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);min-height:44px;padding:0 16px;cursor:pointer;border-radius:2px}
+.ctl button:hover,.grd button:hover{border-color:var(--mute)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+#pp{width:44px;padding:0;display:grid;place-items:center}
+#sc{flex:1 1 220px;accent-color:var(--sand);height:44px}
+#tm{font-variant-numeric:tabular-nums;color:var(--mute);white-space:nowrap;width:7.5em}
+.grd{display:flex;gap:6px}
+.grd button[aria-pressed=true]{border-color:var(--sand);color:var(--sand)}
+.sw{display:inline-block;width:12px;height:12px;border:1px solid var(--mute);margin-right:8px;vertical-align:-1px}
+.takes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;padding-top:8px}
+.card{all:unset;box-sizing:border-box;display:flex;flex-direction:column;cursor:pointer;border:1px solid var(--line);background:var(--panel);border-radius:2px}
+.card:hover{border-color:var(--mute)}
+.card[aria-pressed=true]{border-color:var(--sand)}
+.card:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+.mini{position:relative;aspect-ratio:4/3;background:var(--g);color:var(--gi);overflow:hidden;transition:background .4s,color .4s}
+.mini svg{inset:22% 14%;width:72%;height:56%}
+.mini.sym svg,.stage.sym svg{inset:16% 0;width:100%;height:68%}
+.mini.stack svg,.stage.stack svg{inset:12% 0;width:100%;height:76%}
+.txt{padding:14px 14px 16px;display:grid;gap:6px}
+.nm{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.nm b{font-weight:600;font-size:17px}
+.nm span{font-size:13px;color:var(--mute);white-space:nowrap}
+.txt p{margin:0;font-size:14px;line-height:1.45;color:#C9C5BE}
+.use{font-size:13px;color:var(--sand)}
+.rec{font-size:13px;color:var(--bg);background:var(--sand);padding:1px 7px;justify-self:start;border-radius:2px}
+.out{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px;border-top:1px solid var(--line)}
+.out h2{font-weight:500;font-size:24px;letter-spacing:-.01em;line-height:1.15;margin:0}
+.out ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.out li{display:grid;grid-template-columns:10em minmax(0,1fr);gap:16px;border-bottom:1px solid var(--line);padding-bottom:10px;color:#C9C5BE;font-size:15px}
+.out li b{color:var(--ink);font-weight:500}
+@media(max-width:1100px){.takes{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.takes{grid-template-columns:repeat(2,minmax(0,1fr))}.out{grid-template-columns:minmax(0,1fr)}.stage{aspect-ratio:4/3}.stage svg{inset:24% 10%;width:80%;height:52%}}
+@media(max-width:440px){.takes{grid-template-columns:minmax(0,1fr)}.out li{grid-template-columns:minmax(0,1fr);gap:2px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>Ark en mouvement</h1>
+  <p>Cinq animations construites à partir du logo validé. Trois intros, deux boucles. Clique une prise pour la voir en grand.</p>
+</header>
+<main>
+  <section class="band" style="padding-bottom:12px">
+    <div class="stage" id="stage"></div>
+    <div class="ctl">
+      <button id="pp" aria-label="Pause"></button>
+      <button id="rp">Rejouer</button>
+      <input type="range" id="sc" min="0" max="1" step="0.001" value="0" aria-label="Position dans l'animation">
+      <span id="tm">0,0 s</span>
+      <div class="grd" role="group" aria-label="Fond">
+        <button data-g="dark" aria-pressed="true"><i class="sw" style="background:#0E0E0E"></i>Noir</button>
+        <button data-g="light" aria-pressed="false"><i class="sw" style="background:#F4F2EE"></i>Blanc</button>
+        <button data-g="sand" aria-pressed="false"><i class="sw" style="background:#D6C7AE"></i>Sable</button>
+      </div>
+    </div>
+  </section>
+  <section class="band takes" id="takes" style="padding-top:12px"></section>
+  <section class="band out">
+    <h2>Ce que je livre une fois ton choix fait</h2>
+    <ul>
+      <li><b>Vidéo MP4</b><span>1920×1080, 1080×1080 et 1080×1920 (Reels, Shorts, TikTok), fond noir et fond clair.</span></li>
+      <li><b>Vidéo transparente</b><span>WebM et MOV avec transparence, à poser sur tes propres vidéos au montage.</span></li>
+      <li><b>GIF et WebP</b><span>Pour les boucles : loader, signature mail, posts.</span></li>
+      <li><b>SVG animé</b><span>Léger, net à toute taille, prêt pour le site et l'écran de chargement.</span></li>
+    </ul>
+  </section>
+</main>
+<script>
+{
+const E={io:t=>t<.5?4*t*t*t:1-(-2*t+2)**3/2,out:t=>1-(1-t)**3,q4:t=>t<.5?8*t**4:1-(-2*t+2)**4/2};
+const cl=x=>Math.max(0,Math.min(1,x));
+const seg=(t,a,b,e=E.io)=>e(cl((t-a)/(b-a)));
+const L=(a,b,p)=>a+(b-a)*p;
+const f=n=>+n.toFixed(2);
+const dash=(el,v)=>{el.style.strokeDasharray=`${el._L*v} ${el._L+4}`};
+const show=(el,v)=>{el.style.opacity=v};
+/* centre lines of the keystone wordmark, stroke 14 */
+const W={AL:'M7 184V121.83A45 45 0 0 1 47.8 77.03',AR:'M97 184V121.83A45 45 0 0 0 56.2 77.03',RS:'M155 72V184',RT:'M155 79H190A26 26 0 0 1 215.66 100.8',RB:'M155 131H190A26 26 0 0 0 215.66 109.2',RL:'M190 131A26 26 0 0 1 216 157V184',KS:'M270 72V184',KU:'M285.4 128A56 56 0 0 0 341.4 72',KL:'M285.4 128A56 56 0 0 1 341.4 184'};
+/* filled masters */
+const SYM=['M40 218V121.6A88 88 0 0 1 119.6 34V62.19A60 60 0 0 0 68 121.6V218Z','M216 218V121.6A88 88 0 0 0 136.4 34V62.19A60 60 0 0 1 188 121.6V218Z'];
+const PLAIN=['M0 184L60 68L120 184L104.24 184L60 98.47L15.76 184Z','M164 72H178V184H164Z','M164 72L222 102L164 132L164 116.24L191.53 102L164 87.76Z','M177 119.74L210.24 184L226 184L185.26 105.24L177 109.51Z','M266 72H280V184H266Z','M375.03 72L266.76 128L375.03 184L405.5 184L297.24 128L405.5 72Z'];
+const stroke=inner=>`<g fill="none" stroke="currentColor" stroke-width="14">${inner}</g>`;
+const wp=k=>`<path data-k="${k}" d="${W[k]}"/>`;
+const WV='-2 60 352.4 136',SV='36 30 184 192';
+const archD=(r,leg,g)=>{const h=f(-Math.sqrt(r*r-g*g));return `M${f(-r)} ${f(leg)}V0A${f(r)} ${f(r)} 0 0 1 ${-g} ${h}M${f(r)} ${f(leg)}V0A${f(r)} ${f(r)} 0 0 0 ${g} ${h}`};
+const arcD=(cx,cy,r,a0,a1)=>`M${f(cx+r*Math.cos(a0))} ${f(cy+r*Math.sin(a0))}A${f(r)} ${f(r)} 0 0 1 ${f(cx+r*Math.cos(a1))} ${f(cy+r*Math.sin(a1))}`;
+const PI=Math.PI,G=4.2,D0=Math.asin(G/45);
+
+const OPTS=[
+{id:'silence',name:'Silence',kind:'Intro',dur:2.9,view:WV,cls:'',
+ text:"Chaque trait se trace, lentement, dans l'ordre où le logo a été construit. Sobre et sûr de lui.",use:'Début de vidéo, ouverture du site',
+ html:()=>stroke(['AL','AR','RS','RT','RB','RL','KS','KU','KL'].map(wp).join('')),
+ frame(r,t){const S={AL:[0,1.1],AR:[0,1.1],RS:[.7,1.5],RT:[1,1.8],RB:[1.2,2],RL:[1.5,2.2],KS:[1.8,2.5],KU:[2.1,2.9],KL:[2.1,2.9]};for(const k in S)dash(r[k],seg(t,...S[k]))}},
+{id:'turn',name:'Le Tour',kind:'Intro',dur:4.6,view:WV,cls:'',rec:true,
+ text:"L'arche se dessine, se détache, pivote de 90° et devient le R. Ses deux quarts s'envolent pour former le K. Toute la logique du logo en quatre secondes.",use:'Intro signature : YouTube, Reels, lancement',
+ html:()=>stroke(['AL','AR','RS','RL','KS'].map(wp).join('')+'<path data-k="G"/><path data-k="Q1"/><path data-k="Q2"/>'),
+ frame(r,t){
+  dash(r.AL,seg(t,0,1.2));dash(r.AR,seg(t,0,1.2));
+  const on=t>=1.2?1:0;show(r.G,on);show(r.Q1,on);show(r.Q2,on);
+  const m=seg(t,1.5,2.8,E.q4);
+  r.G.setAttribute('d',archD(L(45,26,m),L(62.17,35,m),G));
+  r.G.setAttribute('transform',`translate(${f(L(52,190,m))} ${f(L(121.83,105,m)-70*Math.sin(PI*m))}) rotate(${f(90*m)})`);
+  dash(r.RS,seg(t,2.5,3.2));dash(r.RL,seg(t,2.8,3.5));
+  const a=seg(t,3.2,4.4,E.q4),b=seg(t,3.35,4.55,E.q4);
+  const a0=PI+PI*a;r.Q1.setAttribute('d',arcD(L(52,285.4,a),L(121.83,72,a)-60*Math.sin(PI*a),L(45,56,a),a0,a0+PI/2-D0*(1-a)));
+  r.Q2.setAttribute('d',arcD(L(52,285.4,b),L(121.83,184,b)-60*Math.sin(PI*b),L(45,56,b),1.5*PI+D0*(1-b),2*PI));
+  dash(r.KS,seg(t,3.9,4.5));}},
+{id:'rise',name:'Élévation',kind:'Intro',dur:3.4,view:'20 26 216 280',cls:'stack',
+ text:"Les deux moitiés de l'arche se lèvent depuis le sol, comme un pont-levis, et s'arrêtent avant de se toucher. Puis ΛRK apparaît.",use:'Fin de vidéo, écran de démarrage',
+ html:()=>`<g fill="currentColor"><path data-k="HL" d="${SYM[0]}"/><path data-k="HR" d="${SYM[1]}"/></g><g transform="translate(42.84 219.76) scale(0.42)" fill="currentColor"><g data-k="L0"><path d="${PLAIN[0]}"/></g><g data-k="L1">${PLAIN.slice(1,4).map(d=>`<path d="${d}"/>`).join('')}</g><g data-k="L2">${PLAIN.slice(4).map(d=>`<path d="${d}"/>`).join('')}</g></g>`,
+ frame(r,t){
+  const a=seg(t,.2,1.8,E.q4),b=seg(t,.35,1.95,E.q4);
+  r.HL.setAttribute('transform',`rotate(${f(-90*(1-a))} 40 218)`);r.HR.setAttribute('transform',`rotate(${f(90*(1-b))} 216 218)`);
+  show(r.HL,seg(t,0,.6,E.out));show(r.HR,seg(t,.15,.75,E.out));
+  for(let j=0;j<3;j++){const c=seg(t,2.1+j*.18,2.9+j*.18,E.out);show(r['L'+j],c);r['L'+j].setAttribute('transform',`translate(0 ${f(26*(1-c))})`)}}},
+{id:'trace',name:'Trace',kind:'Boucle',dur:2.2,loop:true,view:SV,cls:'sym',rec:true,
+ text:"Une lumière parcourt l'arche d'un pied à l'autre et saute la clé manquante.",use:'Loader du site, chargement, attente',
+ html:u=>`<g fill="currentColor" opacity=".16"><path d="${SYM[0]}"/><path d="${SYM[1]}"/></g><mask id="m${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><path data-k="M" d="M54 218V121.6A74 74 0 0 1 202 121.6V218" fill="none" stroke="#fff" stroke-width="32"/></mask><g fill="currentColor" mask="url(#m${u})"><path d="${SYM[0]}"/><path d="${SYM[1]}"/></g>`,
+ frame(r,t){const p=E.io(cl(t/2.2)),Ln=r.M._L,s=.32*Ln;r.M.style.strokeDasharray=`${s} ${Ln*2}`;r.M.style.strokeDashoffset=s-p*(Ln+s)}},
+{id:'breath',name:'Souffle',kind:'Boucle',dur:5.6,loop:true,view:SV,cls:'sym',
+ text:"L'arche se construit depuis le sol, reste un instant, puis se défait. Calme, presque une respiration.",use:'Stories, écran d’attente, fond de live',
+ html:u=>`<g fill="currentColor" opacity=".08"><path d="${SYM[0]}"/><path d="${SYM[1]}"/></g><mask id="m${u}" maskUnits="userSpaceOnUse" x="0" y="0" width="256" height="256"><g fill="none" stroke="#fff" stroke-width="32"><path data-k="ML" d="M54 218V121.6A74 74 0 0 1 128 47.6"/><path data-k="MR" d="M202 218V121.6A74 74 0 0 0 128 47.6"/></g></mask><g fill="currentColor" mask="url(#m${u})"><path d="${SYM[0]}"/><path d="${SYM[1]}"/></g>`,
+ frame(r,t){const v=seg(t,0,1.8)*(1-seg(t,3.6,5.2));dash(r.ML,v);dash(r.MR,v)}}
+];
+
+let uid=0;
+function mount(el,o){
+  el.innerHTML=`<svg viewBox="${o.view}" aria-hidden="true">${o.html(++uid)}</svg>`;
+  const r={};
+  el.querySelectorAll('[data-k]').forEach(n=>{r[n.dataset.k]=n;if(n.tagName==='path'&&n.getAttribute('d'))n._L=n.getTotalLength()});
+  return t=>o.frame(r,t);
+}
+window.ARK={OPTS,mount};
+
+const HOLD=1.8,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loopT=(o,ms)=>{if(o.loop)return(ms/1000)%o.dur;const c=o.dur+HOLD;return Math.min((ms/1000)%c,o.dur)};
+const takes=document.getElementById('takes');
+takes.innerHTML=OPTS.map((o,i)=>`<button class="card" data-i="${i}" aria-pressed="${i===1}"><div class="mini ${o.cls}"></div><div class="txt"><div class="nm"><b>${o.name}</b><span>${o.kind} · ${String(o.dur).replace('.',',')} s</span></div>${o.rec?'<span class="rec">Recommandé</span>':''}<p>${o.text}</p><span class="use">${o.use}</span></div></button>`).join('');
+const minis=[...takes.querySelectorAll('.mini')].map((el,i)=>mount(el,OPTS[i]));
+
+const stage=document.getElementById('stage'),pp=document.getElementById('pp'),sc=document.getElementById('sc'),tm=document.getElementById('tm');
+const I_PAUSE='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><rect x="3" y="2" width="3.5" height="12"/><rect x="9.5" y="2" width="3.5" height="12"/></svg>';
+const I_PLAY='<svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2l10 6-10 6z"/></svg>';
+let cur=1,draw,t=0,playing=!reduce,last=performance.now();
+function pick(i){
+  cur=i;const o=OPTS[i];stage.className='stage '+o.cls;draw=mount(stage,o);
+  stage.insertAdjacentHTML('beforeend',`<span class="cap">${o.name} · ${o.kind}</span>`);
+  sc.max=o.dur;t=reduce?o.dur:0;setPlay(!reduce);
+  takes.querySelectorAll('.card').forEach((c,j)=>c.setAttribute('aria-pressed',j===i));
+}
+function setPlay(v){playing=v;pp.innerHTML=v?I_PAUSE:I_PLAY;pp.setAttribute('aria-label',v?'Pause':'Lecture')}
+takes.addEventListener('click',e=>{const c=e.target.closest('.card');if(c)pick(+c.dataset.i)});
+pp.addEventListener('click',()=>{const o=OPTS[cur];if(!playing&&!o.loop&&t>=o.dur)t=0;setPlay(!playing)});
+document.getElementById('rp').addEventListener('click',()=>{t=0;setPlay(true)});
+sc.addEventListener('input',()=>{t=+sc.value;setPlay(false)});
+document.querySelectorAll('.grd button').forEach(b=>b.addEventListener('click',()=>{
+  document.body.className=b.dataset.g==='dark'?'':'g-'+b.dataset.g;
+  document.querySelectorAll('.grd button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+}));
+function tick(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now;const o=OPTS[cur];
+  if(playing){t+=dt;if(o.loop)t%=o.dur;else if(t>o.dur+HOLD)t=0}
+  const tv=Math.min(t,o.dur);draw(tv);sc.value=tv;tm.textContent=tv.toFixed(1).replace('.',',')+' s';
+  minis.forEach((m,i)=>m(reduce?(OPTS[i].loop?OPTS[i].dur*.5:OPTS[i].dur):loopT(OPTS[i],now)));
+  requestAnimationFrame(tick);
+}
+pick(1);requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>4rk — analyse du nom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quiet, sparse, decisive — Ark speaks little.
+   IDEA: a stone-cut specimen sheet: the name carved once, the reasons engraved below.
+   PICTURE: 4RK and ΛRK set huge in hairline strokes, the 4 tracing over the Λ.
+   COLOUR and TYPE: black #0E0E0E / bone #F4F2EE / stone #D6C7AE, red only for warnings; Jost 200 + Inter.
+   LAYOUT: full-bleed dark hero, then calm bands of reasons, risks and an extension table. */
+:root{color-scheme:light dark;--bg:light-dark(#F4F2EE,#0E0E0E);--ink:light-dark(#0E0E0E,#F4F2EE);--mute:light-dark(#5c5850,#a39d92);--line:light-dark(#d9d3c7,#2a2826);--stone:#D6C7AE;--red:#C1121F;--card:light-dark(#ece8e0,#161514)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1120px;margin:0 auto}
+.hero{background:#0E0E0E;color:#F4F2EE}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.mark{position:relative;aspect-ratio:16/9;width:100%}
+.mark svg{position:absolute;inset:0;width:100%;height:100%}
+h1{font:300 clamp(34px,4.6vw,52px)/1.05 Jost,sans-serif;margin:0 0 18px;text-wrap:balance}
+h2{font:300 clamp(26px,3vw,34px)/1.1 Jost,sans-serif;margin:0 0 20px;text-wrap:balance}
+h3{font:500 18px/1.3 Inter,sans-serif;margin:0 0 6px}
+.lead{font-size:17px;color:#cfc9be;max-width:58ch;margin:0}
+.verdict{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.pill{border:1px solid #3a3733;border-radius:999px;padding:8px 14px;font-size:14px;color:#F4F2EE;white-space:nowrap}
+.pill b{color:var(--stone);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.grid>div{background:var(--bg);padding:22px}
+.grid p,.risk p{margin:0;color:var(--mute)}
+.risk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.risk>div{border-top:1px solid var(--line);padding-top:16px}
+.lvl{font-size:13px;margin-bottom:4px;color:var(--mute)}.lvl.hi{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mute);font-size:13px}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.best td{background:var(--card)}
+tr.best td:first-child{font-weight:600}
+.dom{font:400 19px Jost,sans-serif;white-space:nowrap}
+.note{font-size:13px;color:var(--mute);margin-top:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.tag{font-size:13px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--mute);white-space:nowrap}
+.tag.x{text-decoration:line-through}
+.handles td:nth-child(2){white-space:nowrap}
+.end{border-top:1px solid var(--line)}
+.end p{max-width:70ch}
+a{color:inherit}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.risk{grid-template-columns:1fr}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.trace{stroke-dasharray:600;stroke-dashoffset:600;animation:d 2.4s .3s ease forwards}@keyframes d{to{stroke-dashoffset:0}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<section class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>4rk : le nom tient, s'il reste muet</h1>
+      <p class="lead">Le 4 est le Λ que le clavier sait taper. Dans une adresse web, on ne peut pas écrire l'arche ; le 4 en est la version la plus proche. On l'écrit 4rk, on le dit « ark », et la marque affichée reste ΛRK.</p>
+      <div class="verdict">
+        <span class="pill">Recommandé <b>4rk.app</b></span>
+        <span class="pill">15,99 $ puis <b>27,99 $/an</b></span>
+        <span class="pill">Rien acheté</span>
+      </div>
+    </div>
+    <div class="mark" aria-label="4RK et ΛRK superposés">
+      <svg viewBox="0 0 320 180" fill="none" stroke-linecap="square">
+        <g stroke="#3a3733" stroke-width="1">
+          <line x1="0" y1="140" x2="320" y2="140"/><line x1="0" y1="40" x2="320" y2="40"/>
+        </g>
+        <!-- Λ ghost -->
+        <path d="M30 140 L70 40 L110 140" stroke="#D6C7AE" stroke-opacity=".35" stroke-width="3"/>
+        <!-- 4 traced over -->
+        <path class="trace" d="M88 140 L88 40 L30 112 L112 112" stroke="#F4F2EE" stroke-width="3"/>
+        <!-- R (plain ΛRK style: bowl = Λ turned) -->
+        <path d="M140 140 L140 40 L192 65 L140 90 L192 140" stroke="#F4F2EE" stroke-width="3"/>
+        <!-- K -->
+        <path d="M222 40 L222 140 M276 40 L226 90 L276 140" stroke="#F4F2EE" stroke-width="3"/>
+        <text x="30" y="166" fill="#8a847a" font-family="Inter,sans-serif" font-size="9">Λ dans l'URL devient 4 · même diagonale, même pointe</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Pourquoi 4rk tient</h2>
+    <div class="grid">
+      <div><h3>Le même geste que le logo</h3><p>Dans le logo, l'arche remplace le A. Dans l'adresse, le 4 remplace le A. C'est une seule règle, appliquée deux fois.</p></div>
+      <div><h3>Un chiffre muet</h3><p>Le 4 ne se prononce pas : on lit « ark ». Un caractère qui existe sans faire de bruit, c'est « Built in silence » appliqué au nom lui-même.</p></div>
+      <div><h3>Trois caractères</h3><p>C'est le plus court possible sans posséder ark.com. Ça tient sur une carte, dans une bio, au bas d'une vidéo.</p></div>
+      <div><h3>Une signature de bâtisseur</h3><p>Remplacer une lettre par un chiffre, c'est un réflexe de code. Ça dit « je construis » sans avoir à l'écrire, ce qui respecte la règle des bios courtes.</p></div>
+      <div><h3>Les fondations</h3><p>Le 4, ce sont les quatre coins, le carré, la base d'un bâtiment. Ça reste discret, mais cohérent avec une arche.</p></div>
+      <div><h3>Un espace vide</h3><p>Une recherche sur « 4rk » ne fait ressortir aucune marque connue. Le terrain est libre pour qu'Ark l'occupe.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Les risques, et comment les tenir</h2>
+    <div class="risk">
+      <div><p class="lvl hi">Risque moyen</p><h3>À l'oral</h3><p>Quelqu'un qui entend « ark » tapera ark. Il faudra épeler « quatre-R-K » ou « four-R-K ». Parade : ark.com étant pris, faire de 4rk la seule adresse qu'on montre par écrit (bios, vidéos, logo animé), jamais seulement dite.</p></div>
+      <div><p class="lvl hi">Risque moyen</p><h3>Les handles @4rk sont en partie pris</h3><p>@4rk est déjà pris sur YouTube (une chaîne personnelle) et sur GitHub (un petit compte peu actif). Instagram, X et TikTok bloquent la vérification automatique. Voir les variantes plus bas.</p></div>
+      <div><p class="lvl">Risque faible</p><h3>L'effet « leet » ou gamer</h3><p>Écrit en gras et en couleurs, 4rk peut faire pseudo des années 2000. En fin, en majuscules et en monochrome comme le logo, il fait signe d'architecte. La typo fait toute la différence.</p></div>
+      <div><p class="lvl">Risque faible</p><h3>La confusion avec 4K</h3><p>À l'œil, 4rk rappelle 4K (la résolution vidéo), surtout en majuscules. Garder le R bien dessiné suffit. Ça peut même jouer en ta faveur pour un créateur de vidéos.</p></div>
+      <div><p class="lvl">Risque faible</p><h3>Le référencement</h3><p>Les recherches sur « ark » ne trouveront pas 4rk. En revanche, 4rk n'a aucun concurrent : une fois le site et les réseaux liés, tu seras premier sur ton propre nom.</p></div>
+      <div><p class="lvl">À savoir</p><h3>Le 4 en Asie de l'Est</h3><p>En chinois, japonais et coréen, « quatre » se prononce comme « mort ». C'est sans effet pour un public anglophone, mais à garder en tête si l'audience vise l'Asie.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Les extensions à moins de 50 $/an</h2>
+    <table class="stack">
+      <thead><tr><th>Domaine</th><th>1ʳᵉ année</th><th>Renouvellement</th><th>Ce que ça dit pour Ark</th></tr></thead>
+      <tbody id="ext"></tbody>
+    </table>
+    <p class="note">Prix GoDaddy relevés le 5 décembre 2026. Cloudflare ou Porkbun sont souvent moins chers au renouvellement. .app et .page imposent le HTTPS, ce qui est automatique chez les hébergeurs modernes.</p>
+    <h3 style="margin-top:28px">Libres mais au-dessus du budget</h3>
+    <div class="tags" id="over"></div>
+    <h3 style="margin-top:20px">Pris ou premium</h3>
+    <div class="tags" id="taken"></div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2>Les handles</h2>
+    <table class="stack handles">
+      <thead><tr><th>Plateforme</th><th>@4rk</th><th>Si pris, essayer</th></tr></thead>
+      <tbody id="hd"></tbody>
+    </table>
+    <p class="note">Pour vérifier Instagram, X et TikTok, le plus simple est d'essayer de créer le handle. Garde le même nom partout, et réserve-le avant d'acheter le domaine.</p>
+  </div>
+</section>
+
+<section class="band end">
+  <div class="wrap">
+    <h2>Pourquoi .app reste le meilleur choix</h2>
+    <p>.app dit « une chose construite et livrée ». Il est géré par Google, sécurisé par défaut, et il reste le moins cher sur la durée parmi les extensions qui font sérieux. <b>4rk.page</b> est l'alternative la plus calme : « la page de 4rk », une simple vitrine, mais GoDaddy n'affiche pas son prix de renouvellement, à vérifier avant d'acheter. <b>4rk.run</b> se lit comme une commande de terminal et plaira aux développeurs, mais son renouvellement frôle le plafond. Si le budget s'ouvre un jour, <b>4rk.studio</b> et <b>4rk.works</b> ont le plus de sens, mais leur renouvellement dépasse 65 $/an.</p>
+  </div>
+</section>
+
+<script>
+{
+const ext=[
+ ["4rk.app","15,99 $","27,99 $","Un produit construit et livré. Sérieux, sécurisé, le meilleur rapport sens/prix.",1],
+ ["4rk.page","19,99 $","non affiché","« La page de 4rk ». Très sobre, minimaliste. Même registre que .app (Google)."],
+ ["4rk.run","4,99 $","47,99 $","Se lit comme une commande : run 4rk. Parle aux développeurs, mais proche du plafond."],
+ ["4rk.one","7,99 $","37,99 $","« L'unique ». Joli sens, mais le prix d'appel cache un renouvellement plus cher."],
+ ["4rk.space","0,99 $","49,99 $","L'atelier, l'espace de travail. Assez générique, au plafond du budget."],
+ ["4rk.xyz","1,49 $","25,99 $","Le moins cher, mais perçu comme peu sérieux. Je le déconseille."]
+];
+document.getElementById('ext').innerHTML=ext.map(r=>`<tr${r[4]?' class="best"':''}><td class="dom">${r[0]}</td><td class="n">${r[1]}</td><td class="n">${r[2]}</td><td>${r[3]}</td></tr>`).join('');
+const over=["4rk.site · 54,99 $/an","4rk.works · 65,99 $/an","4rk.studio · 79,99 $/an","4rk.sh · ~90 $/an","4rk.gg · ~100 $/an","4rk.to · ~100 $/an","4rk.tech · 97,99 $/an","4rk.art · 119,99 $/an","4rk.ai · 159,99 $/an"];
+const taken=["4rk.com","4rk.dev","4rk.io","4rk.org","4rk.me","4rk.so","4rk.cc","4rk.is","4rk.co (premium ~5 360 $)","4rk.net (premium 3 888 $)","4rk.build (premium)","4rk.design (premium)","4rk.ink (premium)"];
+document.getElementById('over').innerHTML=over.map(t=>`<span class="tag">${t}</span>`).join('');
+document.getElementById('taken').innerHTML=taken.map(t=>`<span class="tag x">${t}</span>`).join('');
+const hd=[["YouTube","Pris (chaîne personnelle)","@4rk.app, @4rkbuilds"],["GitHub","Pris (petit compte peu actif)","4rk-app, 4rkbuilds"],["Instagram","Non vérifiable d'ici","@4rk, puis @4rk.app"],["X","Non vérifiable d'ici","@4rk, puis @4rkapp"],["TikTok","Non vérifiable d'ici","@4rk, puis @4rk.app"]];
+document.getElementById('hd').innerHTML=hd.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join('');
+}
+</script>
+</body>
+</html>
