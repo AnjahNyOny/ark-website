@@ -22,7 +22,7 @@ Ark/
 
 ## Démarrer
 
-Prérequis : Node ≥ 20.9, pnpm (`corepack enable` ou `npm i -g pnpm`), Docker pour la base locale.
+Prérequis : Node 26 LTS (`nvm use` lit `.nvmrc`), pnpm 10, Docker pour la base locale.
 
 ```bash
 pnpm install
