@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
+import { SocialCircles } from "@/components/SocialCircles";
 import { TelegraphMail } from "@/components/TelegraphMail";
-import { COPY, isLang, SOCIALS } from "@/lib/i18n";
+import { COPY, isLang } from "@/lib/i18n";
 import styles from "../subpage.module.css";
 
 export default async function ContactPage({ params }: { params: Promise<{ lang: string }> }) {
@@ -17,12 +18,8 @@ export default async function ContactPage({ params }: { params: Promise<{ lang: 
         <TelegraphMail lang={lang} />
       </div>
 
-      <div className={styles.socialRow}>
-        {SOCIALS.map((s) => (
-          <a key={s.label} href={s.href} target="_blank" rel="me noopener noreferrer">
-            {s.label} ↗
-          </a>
-        ))}
+      <div className={styles.divider}>
+        <SocialCircles lang={lang} variant="circles" />
       </div>
     </section>
   );

@@ -1,0 +1,55 @@
+.circles {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.circle {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(244, 242, 238, 0.14);
+  color: var(--fg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.35s ease, color 0.35s ease;
+}
+
+.circle:hover {
+  border-color: rgba(214, 199, 174, 0.6);
+  color: var(--ark-stone);
+}
+
+.every {
+  margin-left: 16px;
+  font-size: 14px;
+  color: var(--ark-mute);
+}
+
+.footerRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.footerIcon {
+  display: flex;
+  padding: 6px;
+  color: var(--ark-mute);
+  transition: color 0.25s ease;
+}
+
+.footerIcon:hover {
+  color: var(--ark-stone);
+}
+
+@media (max-width: 640px) {
+  .every {
+    margin-left: 0;
+    width: 100%;
+    margin-top: 4px;
+  }
+}

@@ -168,7 +168,7 @@ export function CosmosManifesto({ lang }: Props) {
                   const threshold = index / total;
                   const lit = Math.max(0, Math.min(1, (progress - threshold * 0.82) / 0.2));
                   const isLast = lIdx === lines.length - 1 && wIdx === words.length - 1;
-                  const isSand = /^(silence|build\.|construis\.|holds|tient|built\.|bâti\.)$/i.test(word);
+                  const isSand = /^(work|holds\.?|travail|tient\.?)$/i.test(word);
                   const cleanWord = isLast && word.endsWith(".") ? word.slice(0, -1) : word;
                   return (
                     <span

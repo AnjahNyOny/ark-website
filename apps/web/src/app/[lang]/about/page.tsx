@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
-import { COPY, isLang, SOCIALS } from "@/lib/i18n";
+import { SocialCircles } from "@/components/SocialCircles";
+import { COPY, isLang } from "@/lib/i18n";
 import styles from "../subpage.module.css";
 
 export default async function AboutPage({ params }: { params: Promise<{ lang: string }> }) {
@@ -21,12 +22,8 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
         ))}
       </div>
 
-      <div className={styles.socialRow}>
-        {SOCIALS.map((s) => (
-          <a key={s.label} href={s.href} target="_blank" rel="me noopener noreferrer">
-            {s.label} ↗
-          </a>
-        ))}
+      <div className={styles.divider}>
+        <SocialCircles lang={lang} variant="circles" />
       </div>
     </section>
   );

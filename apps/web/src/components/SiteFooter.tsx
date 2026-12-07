@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Wordmark } from "@ark/ui";
-import { COPY, SOCIALS, type Lang } from "@/lib/i18n";
+import { ArkSymbol } from "@ark/ui";
+import { SocialCircles } from "@/components/SocialCircles";
+import { COPY, type Lang } from "@/lib/i18n";
 import styles from "./SiteFooter.module.css";
 
 interface Props {
@@ -13,21 +14,15 @@ export function SiteFooter({ lang }: Props) {
       <div className={styles.inner}>
         <div className={styles.left}>
           <Link href={`/${lang}`} className={styles.logo} aria-label="Ark">
-            <Wordmark height={14} />
+            <ArkSymbol height={15} />
           </Link>
+          <span>© 2026 Ark</span>
           <span className={styles.tagline}>{COPY.tagline[lang]}</span>
         </div>
 
-        <div className={styles.socials}>
-          {SOCIALS.map((s) => (
-            <a key={s.label} href={s.href} target="_blank" rel="me noopener noreferrer">
-              {s.label}
-            </a>
-          ))}
-        </div>
+        <SocialCircles lang={lang} variant="footer" />
 
         <div className={styles.right}>
-          <span>© 2026 Ark</span>
           <span>4rk.app</span>
         </div>
       </div>

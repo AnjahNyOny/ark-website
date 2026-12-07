@@ -2,6 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CosmosHero, CosmosManifesto } from "@/components/CosmosHero";
 import { ProjectVisual } from "@/components/ProjectVisual";
+import { SocialCircles } from "@/components/SocialCircles";
 import { TelegraphMail } from "@/components/TelegraphMail";
 import { getDemos, getProjects, NOTES, SERVICES } from "@/lib/content";
 import { COPY, isLang } from "@/lib/i18n";
@@ -174,6 +175,7 @@ export default async function HomePage({ params }: { params: Promise<{ lang: str
         <span className={styles.kicker}>{COPY.sections.contact.kicker[lang]}</span>
         <TelegraphMail lang={lang} />
         <p className={styles.sub}>{COPY.sections.contact.sub[lang]}</p>
+        <SocialCircles lang={lang} variant="circles" />
       </section>
     </div>
   );

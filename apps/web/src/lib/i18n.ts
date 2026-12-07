@@ -38,11 +38,14 @@ export const NAV_LABELS: Record<NavId, Record<Lang, string>> = {
 };
 
 export const SOCIALS = [
-  { label: "X", href: "https://x.com/by4rk" },
-  { label: "Instagram", href: "https://www.instagram.com/by4rk" },
-  { label: "GitHub", href: "https://github.com/AnjahNyOny" },
-  { label: "LinkedIn", href: "https://www.linkedin.com" },
+  { id: "x", label: "X", href: "https://x.com/by4rk" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/by4rk" },
+  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@by4rk" },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/by4rk" },
+  { id: "pinterest", label: "Pinterest", href: "https://www.pinterest.com/by4rk" },
 ] as const;
+
+export type SocialId = (typeof SOCIALS)[number]["id"];
 
 export const COPY = {
   tagline: {
@@ -58,18 +61,12 @@ export const COPY = {
     fr: "Survole les mots soulignés. Fais défiler pour lire.",
   },
   manifesto: {
-    en: [
-      "I speak little. I build.",
-      "Every line of code, every pixel has a reason to exist.",
-      "The superfluous disappears. What holds remains.",
-      "What I show is what is built.",
-    ],
-    fr: [
-      "Je parle peu. Je construis.",
-      "Chaque ligne de code, chaque pixel a une raison d'être.",
-      "Le superflu disparaît. Ce qui tient demeure.",
-      "Ce que je montre, c'est ce que j'ai bâti.",
-    ],
+    en: ["Few words.", "Let the work speak.", "Only what holds."],
+    fr: ["Peu de mots.", "Le travail parle.", "Seul ce qui tient."],
+  },
+  everywhere: {
+    en: "@by4rk, everywhere.",
+    fr: "@by4rk, partout.",
   },
   status: {
     live: { en: "Shipped", fr: "Livré" },
