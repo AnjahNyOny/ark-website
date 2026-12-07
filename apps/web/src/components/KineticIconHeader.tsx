@@ -10,11 +10,10 @@ interface Props {
 }
 
 /**
- * Header officiel 4rk.app v2 (issu de Direction A) :
+ * Header officiel 4rk.app v2 :
  * - 100 % icônes sans texte dans la barre, inspiré de Teenage Engineering.
- * - Desktop (hover: hover) : chaque icône possède une animation unique au survol ET au clic.
- * - Mobile / tactile : aucun effet hover collant, déclenchement strictement au clic/tap.
- * - Ventilateur (Démos) animé en physique réelle d'inertie (RAF) + turbo au clic.
+ * - Chaque icône renvoie directement à sa page et possède une animation unique au survol ET au clic.
+ * - Sur mobile / tactile : aucune animation collante au survol, déclenchement uniquement au clic/tap.
  * - Volet mécanique split-flap pour basculer /en ↔ /fr en conservant la page courante.
  */
 export function KineticIconHeader({ lang }: Props) {
@@ -25,40 +24,39 @@ export function KineticIconHeader({ lang }: Props) {
   const [hovered, setHovered] = useState<NavId | "lang" | null>(null);
   const [tapNotice, setTapNotice] = useState<string | null>(null);
 
-  // Détermine l'onglet actif à partir de l'URL
   const restPath = pathname.replace(/^\/(en|fr)(?=\/|$)/, "") || "/";
   const active: NavId =
     restPath === "/"
       ? "home"
       : (NAV_ORDER.find((n) => n.path && restPath.startsWith(n.path))?.id ?? "home");
 
-  // Physique d'inertie réelle pour le ventilateur (Demos)
-  const fanGroupRef = useRef<SVGGElement | null>(null);
-  const fanState = useRef({ angle: 0, vel: 0, hovering: false, raf: 0 });
+  // Physique d'inertie réelle (RAF) pour la couronne rotative de l'icône Démos (▶)
+  const dialRingRef = useRef<SVGGElement | null>(null);
+  const dialState = useRef({ angle: 0, vel: 0, hovering: false, raf: 0 });
 
   useEffect(() => {
     let running = true;
     const step = () => {
       if (!running) return;
-      const st = fanState.current;
+      const st = dialState.current;
       if (st.hovering) {
-        st.vel += (9.5 - st.vel) * 0.08;
+        st.vel += (6.5 - st.vel) * 0.08;
       } else {
-        st.vel *= 0.955;
+        st.vel *= 0.95;
         if (st.vel < 0.04) st.vel = 0;
       }
       if (st.vel > 0) {
         st.angle = (st.angle + st.vel) % 360;
-        if (fanGroupRef.current) {
-          fanGroupRef.current.style.transform = `rotate(${st.angle.toFixed(2)}deg)`;
+        if (dialRingRef.current) {
+          dialRingRef.current.style.transform = `rotate(${st.angle.toFixed(2)}deg)`;
         }
       }
       st.raf = requestAnimationFrame(step);
     };
-    fanState.current.raf = requestAnimationFrame(step);
+    dialState.current.raf = requestAnimationFrame(step);
     return () => {
       running = false;
-      cancelAnimationFrame(fanState.current.raf);
+      cancelAnimationFrame(dialState.current.raf);
     };
   }, []);
 
@@ -68,7 +66,7 @@ export function KineticIconHeader({ lang }: Props) {
   const triggerClickAnim = (key: NavId | "lang") => {
     setClicked((prev) => ({ ...prev, [key]: (prev[key] ?? 0) + 1 }));
     if (key === "demos") {
-      fanState.current.vel = Math.min(34, fanState.current.vel + 24);
+      dialState.current.vel = Math.min(28, dialState.current.vel + 20);
     }
     setTapNotice(key === "lang" ? (lang === "en" ? "FRANÇAIS" : "ENGLISH") : NAV_LABELS[key][lang]);
   };
@@ -82,13 +80,13 @@ export function KineticIconHeader({ lang }: Props) {
   const handleEnter = (key: NavId | "lang") => {
     if (!supportsHover()) return;
     setHovered(key);
-    if (key === "demos") fanState.current.hovering = true;
+    if (key === "demos") dialState.current.hovering = true;
   };
 
   const handleLeave = (key: NavId | "lang") => {
     if (!supportsHover()) return;
     setHovered((curr) => (curr === key ? null : curr));
-    if (key === "demos") fanState.current.hovering = false;
+    if (key === "demos") dialState.current.hovering = false;
   };
 
   const handleNavClick = (id: NavId, path: string) => {
@@ -97,7 +95,6 @@ export function KineticIconHeader({ lang }: Props) {
     if (pathname === target) {
       window.scrollTo({ top: 0, behavior: "smooth" });
     } else {
-      // Petit délai imperceptible (110ms) pour laisser le cran mécanique au clic respirer avant transition
       setTimeout(() => router.push(target), 110);
     }
   };
@@ -129,6 +126,7 @@ export function KineticIconHeader({ lang }: Props) {
                 onClick={() => handleNavClick(id, path)}
               >
                 <span className={styles.iconWrap} key={`${id}-${clickSeq}`} data-burst={clickSeq > 0 ? "1" : "0"}>
+                  {/* 00 Home — Arche Ark (conservée) */}
                   {id === "home" && (
                     <svg viewBox="0 0 28 28" className={styles.svg} aria-hidden="true">
                       <line className={styles.keystoneBeam} x1="14" y1="4" x2="14" y2="23" />
@@ -137,29 +135,29 @@ export function KineticIconHeader({ lang }: Props) {
                     </svg>
                   )}
 
+                  {/* 01 Projects — Dossier / Blueprint qui s'entrouvre */}
                   {id === "projects" && (
                     <svg viewBox="0 0 28 28" className={styles.svg} aria-hidden="true">
-                      <path className={styles.plateTop} d="M14 5L23 9.5L14 14L5 9.5Z" />
-                      <path className={styles.plateMid} d="M5 14L14 18.5L23 14" />
-                      <path className={styles.plateBot} d="M5 18.5L14 23L23 18.5" />
+                      <path className={styles.folderBack} d="M4.5 9.5V7.5A1.5 1.5 0 0 1 6 6H11L13 8.5H22A1.5 1.5 0 0 1 23.5 10V12" />
+                      <g className={styles.folderSheet}>
+                        <rect x="7.5" y="9" width="13" height="8" rx="0.8" />
+                        <line x1="10" y1="12" x2="18" y2="12" />
+                      </g>
+                      <path className={styles.folderFront} d="M4.5 11.5H23.5V20.5A1.5 1.5 0 0 1 22 22H6A1.5 1.5 0 0 1 4.5 20.5Z" />
                     </svg>
                   )}
 
+                  {/* 02 Demos — Bouton Play (▶) dans une couronne crantée à inertie */}
                   {id === "demos" && (
                     <svg viewBox="0 0 28 28" className={styles.svg} aria-hidden="true">
-                      <circle className={styles.fanHousing} cx="14" cy="14" r="10.2" />
-                      <g ref={fanGroupRef} className={styles.fanBlades}>
-                        <path d="M14 14C14 10.2 15.8 6.8 18.2 6.8C19.8 6.8 19.6 9.5 17.4 11.4" />
-                        <path d="M14 14C17.3 12.1 21.1 12.1 22.3 14.2C23.1 15.6 20.7 16.8 17.9 15.8" />
-                        <path d="M14 14C17.3 15.9 19.2 19.2 18 21.3C17.2 22.7 15 21.2 14.4 18.3" />
-                        <path d="M14 14C14 17.8 12.2 21.2 9.8 21.2C8.2 21.2 8.4 18.5 10.6 16.6" />
-                        <path d="M14 14C10.7 15.9 6.9 15.9 5.7 13.8C4.9 12.4 7.3 11.2 10.1 12.2" />
-                        <path d="M14 14C10.7 12.1 8.8 8.8 10 6.7C10.8 5.3 13 6.8 13.6 9.7" />
+                      <g ref={dialRingRef} className={styles.dialRing}>
+                        <circle cx="14" cy="14" r="9.6" strokeDasharray="3.4 2.6" />
                       </g>
-                      <circle className={styles.fanHub} cx="14" cy="14" r="2.1" />
+                      <path className={styles.playTri} d="M11.6 10.2L18.2 14L11.6 17.8Z" />
                     </svg>
                   )}
 
+                  {/* 03 Notes — Feuille à lignes qui se dessinent (conservée) */}
                   {id === "notes" && (
                     <svg viewBox="0 0 28 28" className={styles.svg} aria-hidden="true">
                       <rect className={styles.noteFrame} x="6" y="4.5" width="16" height="19" rx="1.5" />
@@ -169,43 +167,46 @@ export function KineticIconHeader({ lang }: Props) {
                     </svg>
                   )}
 
+                  {/* 04 Now — Horloge de précision avec trotteuse rouge */}
                   {id === "now" && (
                     <svg viewBox="0 0 28 28" className={styles.svg} aria-hidden="true">
-                      <circle className={styles.radarPing} cx="14" cy="14" r="5" />
-                      <circle className={styles.radarRing} cx="14" cy="14" r="9.5" />
-                      <line className={styles.radarSweep} x1="14" y1="14" x2="14" y2="6.5" />
-                      <circle className={styles.radarDot} cx="14" cy="14" r="2" />
+                      <circle className={styles.clockPing} cx="14" cy="14" r="6" />
+                      <circle className={styles.clockFace} cx="14" cy="14" r="9.6" />
+                      <line className={styles.clockTick} x1="14" y1="4.8" x2="14" y2="6.4" />
+                      <line className={styles.clockTick} x1="14" y1="21.6" x2="14" y2="23.2" />
+                      <line className={styles.clockTick} x1="4.8" y1="14" x2="6.4" y2="14" />
+                      <line className={styles.clockTick} x1="21.6" y1="14" x2="23.2" y2="14" />
+                      <line className={styles.clockHour} x1="14" y1="14" x2="18.2" y2="14" />
+                      <line className={styles.clockSec} x1="14" y1="14" x2="14" y2="7.2" />
+                      <circle className={styles.clockPivot} cx="14" cy="14" r="1.5" />
                     </svg>
                   )}
 
+                  {/* 05 Services — Mallette d'atelier (Work together) */}
                   {id === "services" && (
                     <svg viewBox="0 0 28 28" className={styles.svg} aria-hidden="true">
-                      <line className={styles.caliperRail} x1="4.5" y1="12" x2="23.5" y2="12" />
-                      <line className={styles.caliperTick} x1="11" y1="10" x2="11" y2="12" />
-                      <line className={styles.caliperTick} x1="15" y1="9.5" x2="15" y2="12" />
-                      <line className={styles.caliperTick} x1="19" y1="10" x2="19" y2="12" />
-                      <path className={styles.caliperFixed} d="M7.5 6.5V21.5L10 18V12" />
-                      <g className={styles.caliperSlider}>
-                        <path d="M13 8V21.5L15.5 18V8Z" />
-                      </g>
+                      <path className={styles.caseHandle} d="M10.5 9.5V7.5A1.5 1.5 0 0 1 12 6H16A1.5 1.5 0 0 1 17.5 7.5V9.5" />
+                      <rect className={styles.caseBody} x="4.5" y="9.5" width="19" height="12.5" rx="1.6" />
+                      <line className={styles.caseSeam} x1="4.5" y1="15" x2="23.5" y2="15" />
+                      <rect className={styles.caseClasp} x="12.5" y="13.5" width="3" height="3" rx="0.5" />
                     </svg>
                   )}
 
+                  {/* 06 About — Silhouette portrait dans un cadre viseur */}
                   {id === "about" && (
                     <svg viewBox="0 0 28 28" className={styles.svg} aria-hidden="true">
-                      <circle className={styles.irisOuter} cx="14" cy="14" r="9.8" />
-                      <g className={styles.irisBlades}>
-                        <line x1="14" y1="5.5" x2="19.5" y2="13" />
-                        <line x1="21.4" y1="9.8" x2="17" y2="18.2" />
-                        <line x1="21.4" y1="18.2" x2="12" y2="18.8" />
-                        <line x1="14" y1="22.5" x2="8.5" y2="15" />
-                        <line x1="6.6" y1="18.2" x2="11" y2="9.8" />
-                        <line x1="6.6" y1="9.8" x2="16" y2="9.2" />
+                      <path className={styles.frameCornerTL} d="M5.5 9V5.5H9" />
+                      <path className={styles.frameCornerTR} d="M19 5.5H22.5V9" />
+                      <path className={styles.frameCornerBL} d="M5.5 19V22.5H9" />
+                      <path className={styles.frameCornerBR} d="M19 22.5H22.5V19" />
+                      <g className={styles.person}>
+                        <circle className={styles.personHead} cx="14" cy="11.2" r="3" />
+                        <path className={styles.personBody} d="M8.5 21.5A5.5 5.5 0 0 1 19.5 21.5" />
                       </g>
-                      <circle className={styles.irisCore} cx="14" cy="14" r="2.6" />
                     </svg>
                   )}
 
+                  {/* 07 Contact / Réseaux — Ondes signal (conservée) */}
                   {id === "contact" && (
                     <svg viewBox="0 0 28 28" className={styles.svg} aria-hidden="true">
                       <circle className={styles.sigCore} cx="8.5" cy="19.5" r="2.1" />

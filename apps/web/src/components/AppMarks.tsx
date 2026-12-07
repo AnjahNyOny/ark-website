@@ -54,18 +54,17 @@ export function AppMark({ id, className }: MarkProps) {
         </>
       )}
 
-      {/* Henoy — H musical (icone-app.svg : deux hampes, ligature montante, deux têtes de notes inclinées) */}
+      {/* Henoy — casque en forme de h minuscule (icone-casque.jpg) en version Ark à arceau ouvert */}
       {id === "henoy" && (
         <>
-          {/* Hampes verticales */}
-          <line x1="23" y1="12" x2="23" y2="45" />
-          <line x1="45" y1="12" x2="45" y2="42" />
-          {/* Ligature montante avec brèche Ark au centre */}
-          <line x1="23" y1="31.5" x2="32" y2="29.7" stroke="#D6C7AE" strokeWidth="2.6" />
-          <line x1="36" y1="28.9" x2="45" y2="27.1" stroke="#D6C7AE" strokeWidth="2.6" />
-          {/* Têtes de notes inclinées */}
-          <ellipse cx="18.5" cy="47.5" rx="6.2" ry="4.4" transform="rotate(-22 18.5 47.5)" />
-          <ellipse cx="40.5" cy="44.5" rx="6.2" ry="4.4" transform="rotate(-22 40.5 44.5)" stroke="#D6C7AE" />
+          {/* Hampe haute du h + moitié gauche de l'arceau jusqu'à la brèche clé de voûte */}
+          <path d="M20 11V40" />
+          <path d="M20 39A12 12 0 0 1 29.6 27.2" />
+          {/* Moitié droite de l'arceau après la brèche */}
+          <path d="M34.4 27.2A12 12 0 0 1 44 39V40" />
+          {/* Écouteurs gélules en sable */}
+          <rect x="16.2" y="40" width="7.6" height="13" rx="3.8" stroke="#D6C7AE" />
+          <rect x="40.2" y="40" width="7.6" height="13" rx="3.8" stroke="#D6C7AE" />
         </>
       )}
 
