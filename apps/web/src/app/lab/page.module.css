@@ -1,0 +1,130 @@
+.page {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--fg);
+  padding: clamp(32px, 5vw, 64px) var(--pad) 100px;
+}
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--ark-hair);
+}
+
+.logo {
+  display: flex;
+  color: var(--fg);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--ark-stone);
+}
+
+.intro {
+  padding-block: clamp(40px, 6vw, 72px) 40px;
+  max-width: 720px;
+}
+
+.intro h1 {
+  font-size: clamp(32px, 4.5vw, 54px);
+  margin-bottom: 16px;
+}
+
+.intro p {
+  margin: 0;
+  color: var(--ark-mute);
+  font-size: 16px;
+  line-height: 1.65;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.card {
+  border: 1px solid var(--ark-line);
+  background: #121211;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: border-color 0.25s ease, transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease;
+}
+
+.card:hover {
+  border-color: var(--ark-stone);
+  transform: translateY(-3px);
+  background: #161614;
+}
+
+.cardTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  color: var(--bg);
+  background: var(--ark-stone);
+  padding: 3px 8px;
+}
+
+.ref {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ark-mute);
+}
+
+.card h2 {
+  font-size: 30px;
+}
+
+.summary {
+  margin: 0;
+  font-size: 14px;
+  color: #ccc8c1;
+  line-height: 1.6;
+}
+
+.list {
+  margin: 0;
+  padding-left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--ark-mute);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cta {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--ark-hair);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--ark-stone);
+}
+
+@media (max-width: 960px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

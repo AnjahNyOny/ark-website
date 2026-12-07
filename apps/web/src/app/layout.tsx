@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono, Space_Grotesk } from "next/font/google";
-import Link from "next/link";
-import { Wordmark } from "@ark/ui";
 import "@ark/ui/tokens.css";
 import "./globals.css";
 
@@ -23,18 +21,7 @@ export const viewport: Viewport = { themeColor: "#0e0e0e" };
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${inter.variable} ${grotesk.variable} ${mono.variable}`}>
-      <body>
-        <header className="nav">
-          <Link href="/" className="home" aria-label="Ark — home">
-            <Wordmark height={18} />
-          </Link>
-          <nav className="links" aria-label="Main">
-            <Link href="/projects">Projects</Link>
-            <Link href="/demos">Demos</Link>
-          </nav>
-        </header>
-        <main>{children}</main>
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
