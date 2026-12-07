@@ -34,3 +34,4 @@ Typos : Space Grotesk (titres), Inter (texte), JetBrains Mono (code).
 
 Cloudflare Pages. Le dossier publié devra pointer vers le build de `site/`
 (à reconfigurer dans le dashboard Pages une fois la v2 prête).
+# ark-website
