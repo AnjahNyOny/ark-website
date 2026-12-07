@@ -1,0 +1,375 @@
+.page {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--fg);
+}
+
+.band {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(64px, 9vw, 120px) var(--pad);
+  border-top: 1px solid var(--ark-hair);
+}
+
+.bandHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 44px;
+}
+
+.inlineHead {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ark-stone);
+  margin-bottom: 8px;
+}
+
+.secTitle {
+  font-size: clamp(28px, 3.4vw, 42px);
+  font-weight: 400;
+}
+
+.sub {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ark-mute);
+}
+
+.moreLink {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ark-mute);
+  transition: color 0.25s;
+}
+
+.moreLink:hover {
+  color: var(--ark-stone);
+}
+
+/* 01 PROJETS — GALERIE EN QUINCONCE (C) */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.plate {
+  display: block;
+}
+
+.plateOffset {
+  margin-top: clamp(0px, 6vw, 84px);
+}
+
+.frame {
+  position: relative;
+  aspect-ratio: 16 / 11;
+  border: 1px solid var(--ark-hair);
+  background: linear-gradient(180deg, #131312, #0b0b0b);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  transition: border-color 0.4s ease;
+}
+
+.frame svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: rgba(244, 242, 238, 0.42);
+  stroke-width: 1.25;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.plate:hover .frame {
+  border-color: rgba(214, 199, 174, 0.45);
+}
+
+.plate:hover .frame svg {
+  transform: scale(1.05);
+}
+
+.frameCode {
+  position: absolute;
+  top: 14px;
+  left: 16px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ark-mute);
+}
+
+.caption {
+  padding-top: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.captionTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.captionTop h2 {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.captionTop span {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ark-mute);
+}
+
+.caption p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ark-mute);
+  max-width: 44ch;
+}
+
+/* 02 DÉMOS — INDEX ÉPURÉ (C) */
+.editorialList {
+  border-top: 1px solid var(--ark-hair);
+}
+
+.editorialRow {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  gap: 20px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--ark-hair);
+  align-items: baseline;
+  transition: padding-left 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
+}
+
+.editorialRow:hover {
+  padding-left: 10px;
+  border-bottom-color: rgba(214, 199, 174, 0.35);
+}
+
+.rowNum {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ark-stone);
+}
+
+.rowTitle {
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.rowDesc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ark-mute);
+}
+
+.rowMeta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ark-mute);
+  white-space: nowrap;
+}
+
+/* 03 FIELD NOTES & 04 NOW — PRÉCISION (A) */
+.dualGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 48px;
+}
+
+.noteList {
+  list-style: none;
+  padding: 0;
+  margin: 28px 0 0;
+  border-top: 1px solid var(--ark-line);
+}
+
+.noteList li {
+  border-bottom: 1px solid var(--ark-hair);
+}
+
+.noteLink {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) auto;
+  gap: 16px;
+  padding: 18px 0;
+  align-items: baseline;
+  transition: padding-left 0.25s ease;
+}
+
+.noteLink:hover {
+  padding-left: 8px;
+}
+
+.noteLink h3 {
+  font-size: 17px;
+  margin-bottom: 4px;
+  transition: color 0.25s;
+}
+
+.noteLink:hover h3 {
+  color: var(--ark-stone);
+}
+
+.noteLink p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ark-mute);
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: var(--ark-stone);
+}
+
+.readTime {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ark-mute);
+}
+
+.nowBox {
+  border: 1px solid var(--ark-line);
+  background: #121211;
+  padding: 28px;
+  align-self: start;
+}
+
+.nowLead {
+  margin: 20px 0 28px;
+  font-size: 16px;
+  color: #d6d3cd;
+  line-height: 1.65;
+}
+
+.nowFoot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nowStamp {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ark-stone);
+  letter-spacing: 0.08em;
+}
+
+/* 05 WORK TOGETHER — SERVICES (A) */
+.servicesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--ark-line);
+  border-left: 1px solid var(--ark-line);
+}
+
+.serviceCell {
+  padding: 28px;
+  border-right: 1px solid var(--ark-line);
+  border-bottom: 1px solid var(--ark-line);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: background 0.25s ease;
+}
+
+.serviceCell:hover {
+  background: rgba(214, 199, 174, 0.03);
+}
+
+.serviceCell h3 {
+  font-size: 20px;
+}
+
+.serviceCell p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ark-mute);
+  line-height: 1.6;
+}
+
+.deliv {
+  margin-top: auto;
+  padding-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ark-stone);
+}
+
+/* 06 ABOUT & 07 CONTACT */
+.aboutBand {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 24px;
+  align-items: baseline;
+}
+
+.aboutContent {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.aboutBody {
+  margin: 0;
+  font-size: clamp(19px, 2.2vw, 26px);
+  font-weight: 300;
+  line-height: 1.5;
+  color: var(--fg);
+  max-width: 44ch;
+}
+
+.contact {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(72px, 10vw, 130px) var(--pad);
+  border-top: 1px solid var(--ark-hair);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+@media (max-width: 900px) {
+  .gallery,
+  .dualGrid,
+  .servicesGrid,
+  .aboutBand {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .plateOffset {
+    margin-top: 0;
+  }
+  .editorialRow {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 8px 16px;
+  }
+  .rowDesc,
+  .rowMeta {
+    grid-column: 2;
+  }
+}

@@ -1,0 +1,138 @@
+.hero {
+  position: relative;
+  min-height: min(84svh, 780px);
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(56px, 9vw, 120px) var(--pad);
+  display: flex;
+  align-items: center;
+}
+
+.heroInner {
+  max-width: 920px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.eyebrow {
+  margin: 0;
+  display: flex;
+  gap: 24px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: var(--ark-mute);
+}
+
+.statement {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(36px, 5.6vw, 76px);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  color: var(--fg);
+}
+
+.keyword {
+  position: relative;
+  color: var(--ark-stone);
+  border-bottom: 1px solid rgba(214, 199, 174, 0.35);
+  padding-bottom: 2px;
+  cursor: default;
+  transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.keyword:hover {
+  color: var(--fg);
+  border-color: var(--ark-stone);
+}
+
+.redPeriod {
+  color: var(--accent);
+}
+
+.whisperHint {
+  margin: 0;
+  font-size: 13px;
+  color: var(--ark-mute);
+  letter-spacing: 0.02em;
+}
+
+.floatCard {
+  position: absolute;
+  right: var(--pad);
+  bottom: clamp(40px, 8vw, 96px);
+  width: 240px;
+  padding: 16px;
+  border: 1px solid var(--ark-line);
+  background: rgba(19, 19, 18, 0.9);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transform: translateY(14px) scale(0.97);
+  pointer-events: none;
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.floatVisible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.floatMeta {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  color: var(--ark-stone);
+  margin-bottom: 10px;
+}
+
+.floatCard svg {
+  width: 100%;
+  height: auto;
+  fill: none;
+  stroke: rgba(244, 242, 238, 0.42);
+  stroke-width: 1.25;
+}
+
+/* MANIFESTE ILLUMINÉ AU SCROLL */
+.manifestoBand {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: clamp(72px, 11vw, 140px) var(--pad);
+  border-top: 1px solid var(--ark-hair);
+}
+
+.manifestoWrap {
+  max-width: 960px;
+}
+
+.manifesto {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: clamp(28px, 4.1vw, 54px);
+  line-height: 1.25;
+  letter-spacing: -0.025em;
+}
+
+.manifestoLine {
+  display: block;
+  margin-bottom: 0.25em;
+}
+
+.word {
+  display: inline;
+  transition: opacity 0.28s ease, filter 0.28s ease;
+}
+
+.wordSand {
+  color: var(--ark-stone);
+}
+
+@media (max-width: 900px) {
+  .floatCard {
+    display: none;
+  }
+}

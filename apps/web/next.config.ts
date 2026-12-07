@@ -7,6 +7,17 @@ config({ path: "../../.env" });
 const nextConfig: NextConfig = {
   transpilePackages: ["@ark/ui", "@ark/db"],
   poweredByHeader: false,
+  async redirects() {
+    return [
+      { source: "/projects", destination: "/en/projects", permanent: false },
+      { source: "/demos", destination: "/en/demos", permanent: false },
+      { source: "/notes", destination: "/en/notes", permanent: false },
+      { source: "/now", destination: "/en/now", permanent: false },
+      { source: "/services", destination: "/en/services", permanent: false },
+      { source: "/about", destination: "/en/about", permanent: false },
+      { source: "/contact", destination: "/en/contact", permanent: false },
+    ];
+  },
   async headers() {
     return [
       {

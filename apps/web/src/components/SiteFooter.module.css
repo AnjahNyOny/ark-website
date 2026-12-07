@@ -1,0 +1,51 @@
+.footer {
+  border-top: 1px solid var(--ark-hair);
+}
+
+.inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 28px var(--pad);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px 32px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ark-mute);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  color: var(--fg);
+}
+
+.tagline {
+  color: var(--ark-stone);
+}
+
+.socials {
+  display: flex;
+  gap: 20px;
+}
+
+.socials a {
+  transition: color 0.25s;
+}
+
+.socials a:hover {
+  color: var(--fg);
+}
+
+.right {
+  display: flex;
+  gap: 16px;
+}
