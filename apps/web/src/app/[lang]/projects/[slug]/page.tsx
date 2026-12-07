@@ -64,6 +64,21 @@ export default async function ProjectDetailPage({
           </div>
         )}
       </div>
+
+      {(project.liveUrl || project.repoUrl) && (
+        <div className={styles.socialRow}>
+          {project.liveUrl && (
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+              {lang === "en" ? "Visit live ↗" : "Voir en ligne ↗"}
+            </a>
+          )}
+          {project.repoUrl && (
+            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          )}
+        </div>
+      )}
     </article>
   );
 }

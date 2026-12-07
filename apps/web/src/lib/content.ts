@@ -48,143 +48,154 @@ export interface SiteService {
 
 export const FALLBACK_PROJECTS: SiteProject[] = [
   {
-    slug: "keystone-engine",
+    slug: "alarobia",
     code: "01",
-    title: "Keystone Engine",
+    title: "Alarobia",
     year: "2026",
-    category: { en: "Web Application", fr: "Application Web" },
+    category: { en: "E-Commerce · 3D", fr: "Boutique en ligne · 3D" },
     summary: {
-      en: "Spatial workspace for organizing references, code snippets, and builds without folders.",
-      fr: "Espace spatial pour organiser références, extraits de code et chantiers sans dossiers.",
+      en: "Online store built for Madagascar — ariary pricing, Mobile Money, live 3D object customization.",
+      fr: "Boutique en ligne conçue pour Madagascar — prix en ariary, Mobile Money et personnalisation 3D.",
     },
     idea: {
-      en: "Folders bury half-formed work. Keystone keeps visual references, architecture notes, and live code fragments on one dark infinite sheet.",
-      fr: "Les dossiers enterrent le travail en cours. Keystone réunit références visuelles, notes d'architecture et extraits de code sur une même feuille sombre.",
+      en: "Local commerce deserves the same polish as global brands. Alarobia speaks French, English, and Malagasy, handles Mobile Money or cash on delivery, and lets buyers customize products before ordering.",
+      fr: "Le commerce local mérite la même exigence que les grandes marques. Alarobia parle français, anglais et malgache, gère le Mobile Money ou le paiement à la livraison, et permet de personnaliser les objets avant commande.",
     },
     craft: {
-      en: "Built around a 60fps canvas renderer, local-first sync over Postgres, and zero modal clutter. Designed to feel like drafting paper under glass.",
-      fr: "Construit autour d'un rendu canvas à 60fps, d'une synchro local-first sur Postgres et sans fenêtres superflues. Pensé comme du calque sous verre.",
+      en: "Built on Next.js, Prisma, and next-intl with client-side background removal, 3D previewing, customer accounts, and a dedicated store back-office.",
+      fr: "Développé avec Next.js, Prisma et next-intl, avec détourage d'image intégré, aperçu 3D, espace client et interface d'administration.",
     },
-    stack: ["Next.js", "WebGL", "Postgres", "Drizzle"],
-    status: "building",
+    stack: ["Next.js", "TypeScript", "Prisma", "next-intl"],
+    status: "live",
+    liveUrl: "https://alarobia.vercel.app",
+    repoUrl: "https://github.com/AnjahNyOny/alarobia",
     visual: "keystone",
   },
   {
-    slug: "klang-field-synth",
+    slug: "araho",
     code: "02",
-    title: "Klang — Field Synth",
+    title: "Araho",
     year: "2026",
-    category: { en: "Interactive Tool", fr: "Outil Interactif" },
+    category: { en: "Productivity App", fr: "Application Web" },
     summary: {
-      en: "Browser-native granular texture synthesizer modeled after pocket hardware.",
-      fr: "Synthétiseur granulaire natif navigateur, inspiré d'instruments de poche.",
+      en: "Time-blocking, session tracking, reflective learning journal, and spaced repetition.",
+      fr: "Time-blocking, suivi de sessions, journal d'apprentissage réflexif et révision espacée.",
     },
     idea: {
-      en: "Sound design tools often feel like spreadsheets. Klang reduces synthesis to four tactile parameters and instant keyboard play.",
-      fr: "Les outils de design sonore ressemblent souvent à des tableurs. Klang réduit la synthèse à quatre réglages tactiles jouables au clavier.",
+      en: "Plan, progress, document. Most productivity apps scatter tasks, timers, and notes across three tools. Araho brings them into one calm daily instrument.",
+      fr: "Planifie, progresse, documente. La plupart des outils dispersent tâches, minuteurs et notes. Araho les réunit dans un seul instrument quotidien, calme et structuré.",
     },
     craft: {
-      en: "Custom WebAudio worklets with zero-latency rotary controls and deterministic patch export in 2KB JSON.",
-      fr: "Worklets WebAudio sur mesure, réglages rotatifs sans latence et export de patchs déterministes en 2 Ko.",
+      en: "Local-first architecture powered by Dexie (IndexedDB) synced with Supabase, crafted with the restraint and ergonomics of native desktop tools.",
+      fr: "Architecture local-first avec Dexie (IndexedDB) synchronisée sur Supabase, pensée avec la retenue et l'ergonomie des outils natifs.",
     },
-    stack: ["TypeScript", "WebAudio", "Canvas 2D"],
+    stack: ["React", "TypeScript", "Supabase", "Dexie"],
     status: "live",
-    visual: "wave",
-  },
-  {
-    slug: "trace-profiler",
-    code: "03",
-    title: "Trace",
-    year: "2025",
-    category: { en: "Developer Tool", fr: "Outil Développeur" },
-    summary: {
-      en: "Minimal latency profiler and request visualizer for distributed workers.",
-      fr: "Profileur de latence minimal et visualiseur de requêtes pour workers distribués.",
-    },
-    idea: {
-      en: "Observability dashboards drown real bottlenecks in rainbow charts. Trace shows only the critical path, in monochrome.",
-      fr: "Les tableaux d'observabilité noient les vrais goulets dans des graphiques bariolés. Trace ne montre que le chemin critique, en monochrome.",
-    },
-    craft: {
-      en: "Ingests OpenTelemetry spans into a compact Rust daemon and streams live flame timelines to a fast web console.",
-      fr: "Ingère les spans OpenTelemetry via un démon Rust léger et diffuse des timelines en direct vers une console web rapide.",
-    },
-    stack: ["Rust", "WebSockets", "React"],
-    status: "live",
+    liveUrl: "https://araho-six.vercel.app",
+    repoUrl: "https://github.com/AnjahNyOny/araho",
     visual: "lattice",
   },
   {
-    slug: "le-tour-motion",
-    code: "04",
-    title: "Le Tour — Motion Study",
+    slug: "avadio",
+    code: "03",
+    title: "Avadio",
     year: "2026",
-    category: { en: "Identity & Motion", fr: "Identité & Mouvement" },
+    category: { en: "Audio Multiplayer Game", fr: "Jeu Audio Multijoueur" },
     summary: {
-      en: "Procedural SVG kinetic system generated from a single arch radius.",
-      fr: "Système cinétique SVG procédural généré à partir d'un seul rayon d'arche.",
+      en: "The reverse-audio party game — record, flip, guess, online or in the same room.",
+      fr: "Le jeu audio à l'envers — enregistre, inverse, devine, en ligne ou sur place.",
     },
     idea: {
-      en: "A mark should move by the same rule that drew it. Every Ark intro derives from the missing keystone geometry.",
-      fr: "Un signe doit bouger selon la même règle qui l'a tracé. Chaque intro d'Ark découle de la géométrie de l'arche sans clé de voûte.",
+      en: "Record a short phrase, reverse it, and challenge friends to reproduce and decode it. Simple rule, instant chaos, zero friction to join a room.",
+      fr: "Enregistrer une phrase, l'inverser et défier ses amis de la reproduire pour la décoder. Règle immédiate, salons instantanés, en ligne ou en local.",
     },
     craft: {
-      en: "Zero keyframe bloat. Pure parametric SVG curves exported directly to web loops and transparent broadcast video.",
-      fr: "Zéro surcharge d'images clés. Des courbes SVG paramétriques exportées directement en boucles web et vidéos transparentes.",
+      en: "Built with React, Web Audio buffer reversal, Firebase real-time rooms, and crisp Framer Motion transitions for mobile and desktop.",
+      fr: "Conçu avec React, inversion de buffers Web Audio, salons temps réel sur Firebase et transitions fluides avec Framer Motion.",
     },
-    stack: ["SVG Math", "GLSL", "HyperFrames"],
+    stack: ["React", "Firebase", "Web Audio", "Framer Motion"],
     status: "live",
+    liveUrl: "https://avadio.vercel.app",
+    repoUrl: "https://github.com/AnjahNyOny/avadio",
+    visual: "wave",
+  },
+  {
+    slug: "sacred-timeline",
+    code: "04",
+    title: "Sacred Timeline",
+    year: "2026",
+    category: { en: "Tracker · Archive", fr: "Tracker · Archive" },
+    summary: {
+      en: "Progression tracker and watch-order archive built to prepare for Avengers: Doomsday.",
+      fr: "Suivi de progression et archive chronologique pour préparer Avengers : Doomsday.",
+    },
+    idea: {
+      en: "Dozens of films and series across eras make rewatching messy. Sacred Timeline turns the entire catalog into a focused, dark archive with persistent progression.",
+      fr: "Des dizaines de films et séries rendent le visionnage confus. Sacred Timeline transforme le catalogue en archive sombre avec suivi de progression persistant.",
+    },
+    craft: {
+      en: "Vue 3, TypeScript, Pinia state management, and Supabase persistence wrapped in a sharp tactical dark interface.",
+      fr: "Vue 3, TypeScript, gestion d'état Pinia et persistance Supabase dans une interface sombre de type archive tactique.",
+    },
+    stack: ["Vue", "TypeScript", "Pinia", "Supabase"],
+    status: "live",
+    repoUrl: "https://github.com/AnjahNyOny/marvel",
     visual: "orbit",
   },
 ];
 
 export const FALLBACK_DEMOS: SiteDemo[] = [
   {
-    slug: "arch-tension",
+    slug: "avadio",
     code: "D-01",
-    title: "Arch Tension Field",
-    kind: "embedded",
-    runtime: "Canvas 2D · 60fps",
+    title: "Avadio",
+    kind: "external",
+    runtime: "React · Web Audio · Vercel",
     summary: {
-      en: "Interactive force lines reacting to cursor gravity around the Ark keystone.",
-      fr: "Lignes de tension réagissant à la gravité du curseur autour de la clé de voûte.",
+      en: "Reverse-audio multiplayer guessing game playable directly in the browser.",
+      fr: "Jeu audio à l'envers multijoueur jouable directement dans le navigateur.",
     },
+    url: "https://avadio.vercel.app",
     status: "live",
   },
   {
-    slug: "kinetic-header",
+    slug: "madapoly",
     code: "D-02",
-    title: "Kinetic Instrument Bar",
-    kind: "embedded",
-    runtime: "SVG · RAF Inertia",
+    title: "Madapoly",
+    kind: "external",
+    runtime: "Expo · React Native · AI Bots",
     summary: {
-      en: "Icon-only mechanical navigation where every icon carries bespoke physics.",
-      fr: "Navigation mécanique 100 % icônes où chaque signe possède sa propre physique.",
+      en: "Monopoly board game adapted to Madagascar with offline AI opponents.",
+      fr: "Adaptation mobile du Monopoly sur Madagascar avec bots intelligents hors ligne.",
     },
+    url: "https://github.com/AnjahNyOny/mobile-madapoly",
+    status: "building",
+  },
+  {
+    slug: "knighty",
+    code: "D-03",
+    title: "Knighty",
+    kind: "external",
+    runtime: "Godot · WebAssembly · Vercel",
+    summary: {
+      en: "2D pixel platformer built with Godot and exported to the web.",
+      fr: "Jeu de plateforme 2D réalisé sous Godot et exporté pour le web.",
+    },
+    url: "https://knighty-alpha.vercel.app",
     status: "live",
   },
   {
-    slug: "nocturne-raymarcher",
-    code: "D-03",
-    title: "Nocturne Raymarcher",
-    kind: "external",
-    runtime: "WebGL2 · Fly.io",
-    summary: {
-      en: "Signed-distance architectural vault lit by a single moving aperture.",
-      fr: "Voûte architecturale en raymarching éclairée par une seule fente mobile.",
-    },
-    status: "building",
-  },
-  {
-    slug: "silent-diff",
+    slug: "ialao",
     code: "D-04",
-    title: "Silent Diff Engine",
+    title: "Ialao",
     kind: "external",
-    runtime: "Python · WebSocket",
+    runtime: "Godot · WebAssembly · Vercel",
     summary: {
-      en: "Streaming semantic code reviewer hosted on an isolated container.",
-      fr: "Analyseur sémantique de code en streaming hébergé sur conteneur isolé.",
+      en: "Fast 2D arcade dodge experiment running natively in Canvas/WASM.",
+      fr: "Mini-jeu arcade 2D d'esquive tournant nativement en Canvas/WASM.",
     },
-    status: "building",
+    url: "https://ialao.vercel.app",
+    status: "live",
   },
 ];
 
@@ -227,7 +238,7 @@ export const NOTES: SiteNote[] = [
         "When every control has its own honest response — and stays quiet when untouched — minimalism stops feeling empty and starts feeling alive.",
       ],
       fr: [
-        "Un bon objet physique répond immédiatement à la main. Un encodeur cranterait. Une pale continue de tourner sur son élan.",
+        "Un bon objet physique répond immédiatement à la main. Un encodeur crante. Une pale continue de tourner sur son élan.",
         "La plupart des animations web ignorent la physique : tout apparaît en fondu, sans poids ni mémoire.",
         "Quand chaque commande a sa réponse propre — et reste silencieuse au repos — le minimalisme cesse d'être vide et devient vivant.",
       ],
@@ -291,31 +302,31 @@ export const NOW_ITEMS: { date: string; text: Record<Lang, string> }[] = [
   {
     date: "2026.12",
     text: {
-      en: "Building 4rk.app v2 on Next.js, Neon Postgres, and isolated demo containers.",
-      fr: "Développement de 4rk.app v2 sur Next.js, Neon Postgres et conteneurs de démos isolés.",
+      en: "Rebuilding 4rk.app as a living workshop on Next.js, Neon Postgres, and isolated demo containers.",
+      fr: "Refonte de 4rk.app en atelier vivant sur Next.js, Neon Postgres et conteneurs de démos isolés.",
     },
   },
   {
     date: "2026.12",
     text: {
-      en: "Crafting bespoke kinetic icon systems and interactive hardware-inspired UI experiments.",
-      fr: "Conception d'icônes cinétiques sur mesure et d'expériences UI inspirées du matériel.",
+      en: "Experimenting with motion tooling (motionLab) and native mobile craft.",
+      fr: "Expérimentations autour du mouvement (motionLab) et du développement mobile natif.",
     },
   },
   {
     date: "2026.11",
     text: {
-      en: "Refining Keystone Engine — local-first spatial workspace for builders.",
-      fr: "Mise au point de Keystone Engine — espace spatial local-first pour bâtisseurs.",
+      en: "Iterating on Alarobia (3D customization) and Araho (local-first time-blocking).",
+      fr: "Itérations sur Alarobia (personnalisation 3D) et Araho (time-blocking local-first).",
     },
   },
 ];
 
-const VISUALS: VisualKind[] = ["keystone", "wave", "lattice", "orbit"];
+const VISUALS: VisualKind[] = ["keystone", "lattice", "wave", "orbit"];
 
 /**
  * Lit les projets depuis Postgres si DATABASE_URL est configuré et contient des lignes,
- * sinon retombe proprement sur les projets de démonstration.
+ * sinon retombe proprement sur les projets réels issus de GitHub.
  */
 export async function getProjects(): Promise<SiteProject[]> {
   const db = getDb();
