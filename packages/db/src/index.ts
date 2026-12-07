@@ -18,7 +18,8 @@ export function getDb(): Db | null {
 }
 
 export * from "./schema";
+export * from "./site-copy";
 
 // Ré-exporte les opérateurs : les apps ne dépendent jamais de drizzle-orm directement
 // (évite deux instances de drizzle-orm et des types incompatibles).
-export { and, asc, desc, eq, ne, or, sql, inArray, isNull } from "drizzle-orm";
+export { and, asc, desc, eq, gt, gte, inArray, isNull, lt, lte, ne, or, sql } from "drizzle-orm";

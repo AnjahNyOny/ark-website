@@ -1,98 +1,99 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { COPY, type Lang } from "@/lib/i18n";
+import { DEFAULT_SITE_COPY, type SiteCopyData } from "@ark/db/site-copy";
+import type { Lang } from "@/lib/i18n";
 import styles from "./CosmosHero.module.css";
 
 type WhisperKey = "software" | "interfaces" | "silence";
+const WHISPER_ORDER: WhisperKey[] = ["software", "interfaces", "silence"];
 
 interface Props {
   lang: Lang;
+  settings?: SiteCopyData;
+}
+
+interface ParsedSegment {
+  text: string;
+  whisper?: WhisperKey;
+}
+
+/**
+ * Parse une phrase avec marqueurs `[mot]` en segments de texte et mots-clés interactifs.
+ * Si la phrase se termine par un point `.`, sépare ce point pour le rendre en rouge Ark.
+ */
+export function parseHeroStatement(raw: string): { segments: ParsedSegment[]; hasTrailingPeriod: boolean } {
+  const trimmed = raw.trim();
+  const hasTrailingPeriod = trimmed.endsWith(".");
+  const body = hasTrailingPeriod ? trimmed.slice(0, -1) : trimmed;
+
+  const segments: ParsedSegment[] = [];
+  const regex = /\[([^\]]+)\]/g;
+  let lastIndex = 0;
+  let keywordCount = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(body)) !== null) {
+    if (match.index > lastIndex) {
+      segments.push({ text: body.slice(lastIndex, match.index) });
+    }
+    const word = match[1] ?? "";
+    const whisper = WHISPER_ORDER[keywordCount % WHISPER_ORDER.length];
+    keywordCount += 1;
+    segments.push({ text: word, whisper });
+    lastIndex = regex.lastIndex;
+  }
+
+  if (lastIndex < body.length) {
+    segments.push({ text: body.slice(lastIndex) });
+  }
+
+  return { segments, hasTrailingPeriod };
 }
 
 /**
  * Hero issu de Direction C (Cosmos) :
  * Typographie sculpturale avec mots-clés interactifs révélant des fragments visuels flottants.
  */
-export function CosmosHero({ lang }: Props) {
+export function CosmosHero({ lang, settings = DEFAULT_SITE_COPY }: Props) {
   const [whisper, setWhisper] = useState<WhisperKey | null>(null);
+  const { segments, hasTrailingPeriod } = parseHeroStatement(settings.hero.statement[lang]);
+  const [label0, label1, label2] = settings.hero.floatLabels;
 
   return (
     <section className={styles.hero}>
       <div className={styles.heroInner}>
         <p className={styles.eyebrow}>
-          <span>{COPY.eyebrow[lang]}</span>
-          <span>EST. 2026</span>
+          <span>{settings.brand.eyebrow[lang]}</span>
+          <span>{settings.brand.estLabel}</span>
         </p>
 
         <h1 className={styles.statement}>
-          {lang === "en" ? (
-            <>
-              Shaping{" "}
+          {segments.map((seg, idx) =>
+            seg.whisper ? (
               <span
+                key={idx}
                 className={styles.keyword}
-                onMouseEnter={() => setWhisper("software")}
+                onMouseEnter={() => setWhisper(seg.whisper ?? null)}
                 onMouseLeave={() => setWhisper(null)}
               >
-                software
+                {seg.text}
               </span>
-              ,{" "}
-              <span
-                className={styles.keyword}
-                onMouseEnter={() => setWhisper("interfaces")}
-                onMouseLeave={() => setWhisper(null)}
-              >
-                interfaces
-              </span>
-              , and living tools — built in{" "}
-              <span
-                className={styles.keyword}
-                onMouseEnter={() => setWhisper("silence")}
-                onMouseLeave={() => setWhisper(null)}
-              >
-                silence
-              </span>
-              <span className={styles.redPeriod}>.</span>
-            </>
-          ) : (
-            <>
-              Façonner des{" "}
-              <span
-                className={styles.keyword}
-                onMouseEnter={() => setWhisper("software")}
-                onMouseLeave={() => setWhisper(null)}
-              >
-                logiciels
-              </span>
-              , des{" "}
-              <span
-                className={styles.keyword}
-                onMouseEnter={() => setWhisper("interfaces")}
-                onMouseLeave={() => setWhisper(null)}
-              >
-                interfaces
-              </span>{" "}
-              et des outils vivants — construits en{" "}
-              <span
-                className={styles.keyword}
-                onMouseEnter={() => setWhisper("silence")}
-                onMouseLeave={() => setWhisper(null)}
-              >
-                silence
-              </span>
-              <span className={styles.redPeriod}>.</span>
-            </>
+            ) : (
+              <span key={idx}>{seg.text}</span>
+            ),
           )}
+          {hasTrailingPeriod && <span className={styles.redPeriod}>.</span>}
         </h1>
 
-        <p className={styles.whisperHint}>{COPY.whisperHint[lang]}</p>
+        <p className={styles.whisperHint}>{settings.hero.whisperHint[lang]}</p>
       </div>
 
       <div className={`${styles.floatCard} ${whisper ? styles.floatVisible : ""}`} aria-hidden="true">
         <span className={styles.floatMeta}>
-          {whisper === "software" && "01 · SYSTEMS & ENGINE"}
-          {whisper === "interfaces" && "02 · TACTILE FORM"}
-          {whisper === "silence" && "03 · MISSING KEYSTONE"}
+          {whisper === "software" && label0}
+          {whisper === "interfaces" && label1}
+          {whisper === "silence" && label2}
         </span>
         <svg viewBox="0 0 200 120">
           {whisper === "software" && (
@@ -126,7 +127,7 @@ export function CosmosHero({ lang }: Props) {
 /**
  * Manifeste illuminé mot par mot au fil du scroll (Cosmos).
  */
-export function CosmosManifesto({ lang }: Props) {
+export function CosmosManifesto({ lang, settings = DEFAULT_SITE_COPY }: Props) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [progress, setProgress] = useState(0.28);
 
@@ -150,9 +151,10 @@ export function CosmosManifesto({ lang }: Props) {
     };
   }, []);
 
-  const lines = COPY.manifesto[lang];
-  const allWords = lines.join(" ").split(" ");
-  const total = allWords.length;
+  const lines = settings.manifesto[lang];
+  const sandSet = new Set(settings.manifesto.sandWords.map((w) => w.toLowerCase()));
+  const allWords = lines.join(" ").split(/\s+/).filter(Boolean);
+  const total = Math.max(1, allWords.length);
   let cursor = 0;
 
   return (
@@ -160,7 +162,7 @@ export function CosmosManifesto({ lang }: Props) {
       <div ref={ref} className={styles.manifestoWrap}>
         <p className={styles.manifesto}>
           {lines.map((line, lIdx) => {
-            const words = line.split(" ");
+            const words = line.split(/\s+/).filter(Boolean);
             return (
               <span key={lIdx} className={styles.manifestoLine}>
                 {words.map((word, wIdx) => {
@@ -168,7 +170,8 @@ export function CosmosManifesto({ lang }: Props) {
                   const threshold = index / total;
                   const lit = Math.max(0, Math.min(1, (progress - threshold * 0.82) / 0.2));
                   const isLast = lIdx === lines.length - 1 && wIdx === words.length - 1;
-                  const isSand = /^(work|holds\.?|travail|tient\.?)$/i.test(word);
+                  const normalized = word.replace(/[.,!?;:]+$/g, "").toLowerCase();
+                  const isSand = sandSet.has(normalized);
                   const cleanWord = isLast && word.endsWith(".") ? word.slice(0, -1) : word;
                   return (
                     <span

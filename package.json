@@ -19,7 +19,8 @@
     "db:migrate": "pnpm --filter @ark/db migrate",
     "db:push": "pnpm --filter @ark/db push",
     "db:seed": "pnpm --filter @ark/db seed",
-    "db:studio": "pnpm --filter @ark/db studio"
+    "db:studio": "pnpm --filter @ark/db studio",
+    "admin:hash": "node packages/db/src/hash-password.mjs"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",

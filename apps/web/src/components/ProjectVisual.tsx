@@ -1,11 +1,11 @@
-import type { AppMarkId } from "@/lib/content";
+import type { AppMarkId } from "@/lib/i18n";
 import { AppMark } from "./AppMarks";
 
 /**
  * Plaque visuelle d'un projet : grille de construction très discrète en fond +
- * version Ark du logo de l'application centrée au premier plan.
+ * logo de l'application (preset Ark ou SVG personnalisé) centré au premier plan.
  */
-export function ProjectVisual({ kind }: { kind: AppMarkId }) {
+export function ProjectVisual({ kind, customSvg }: { kind: AppMarkId; customSvg?: string | null }) {
   return (
     <div style={{ position: "relative", width: "100%", height: "100%", display: "grid", placeItems: "center" }}>
       {/* Repères d'architecture discrets en arrière-plan */}
@@ -20,8 +20,18 @@ export function ProjectVisual({ kind }: { kind: AppMarkId }) {
       </svg>
 
       {/* Logo Ark de l'app */}
-      <div style={{ width: 92, height: 92, color: "var(--fg)", position: "relative", zIndex: 1 }}>
-        <AppMark id={kind} />
+      <div
+        style={{
+          width: 92,
+          height: 92,
+          color: "var(--fg)",
+          position: "relative",
+          zIndex: 1,
+          display: "grid",
+          placeItems: "center",
+        }}
+      >
+        <AppMark id={kind} customSvg={customSvg} />
       </div>
     </div>
   );

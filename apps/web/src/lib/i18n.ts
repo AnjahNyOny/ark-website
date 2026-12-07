@@ -1,3 +1,18 @@
+import { DEFAULT_SITE_COPY } from "@ark/db/site-copy";
+
+export const APP_MARK_IDS = [
+  "alarobia",
+  "doobleo",
+  "henoy",
+  "jereo",
+  "sacred-timeline",
+  "madapoly",
+  "knighty",
+  "lalao",
+] as const;
+
+export type AppMarkId = (typeof APP_MARK_IDS)[number];
+
 export const LANGS = ["en", "fr"] as const;
 export type Lang = (typeof LANGS)[number];
 
@@ -37,101 +52,50 @@ export const NAV_LABELS: Record<NavId, Record<Lang, string>> = {
   contact: { en: "Contact", fr: "Contact" },
 };
 
-export const SOCIALS = [
-  { id: "x", label: "X", href: "https://x.com/by4rk" },
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/by4rk" },
-  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@by4rk" },
-  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/by4rk" },
-  { id: "pinterest", label: "Pinterest", href: "https://www.pinterest.com/by4rk" },
+export const SOCIAL_ICON_KEYS = [
+  "x",
+  "instagram",
+  "tiktok",
+  "facebook",
+  "pinterest",
+  "github",
+  "linkedin",
+  "youtube",
+  "dribbble",
+  "globe",
+  "mail",
+  "custom",
 ] as const;
 
-export type SocialId = (typeof SOCIALS)[number]["id"];
+export type SocialIconKey = (typeof SOCIAL_ICON_KEYS)[number];
 
+export const SOCIALS = [
+  { id: "x", label: "X", href: "https://x.com/by4rk", iconKey: "x" as SocialIconKey },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/by4rk", iconKey: "instagram" as SocialIconKey },
+  { id: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@by4rk", iconKey: "tiktok" as SocialIconKey },
+  { id: "facebook", label: "Facebook", href: "https://www.facebook.com/by4rk", iconKey: "facebook" as SocialIconKey },
+  { id: "pinterest", label: "Pinterest", href: "https://www.pinterest.com/by4rk", iconKey: "pinterest" as SocialIconKey },
+] as const;
+
+export type SocialId = SocialIconKey;
+
+export const STATUS_LABELS = {
+  live: { en: "Shipped", fr: "Livré" },
+  building: { en: "In progress", fr: "En chantier" },
+  draft: { en: "Draft", fr: "Brouillon" },
+  archived: { en: "Archive", fr: "Archive" },
+} as const;
+
+/** Fallback statique aligné sur DEFAULT_SITE_COPY (utilisé si la DB est indisponible). */
 export const COPY = {
-  tagline: {
-    en: "Built in silence.",
-    fr: "Construit en silence.",
-  },
-  eyebrow: {
-    en: "ARK · 4RK.APP",
-    fr: "ARK · 4RK.APP",
-  },
-  whisperHint: {
-    en: "Hover highlighted words. Scroll to read.",
-    fr: "Survole les mots soulignés. Fais défiler pour lire.",
-  },
+  tagline: DEFAULT_SITE_COPY.brand.tagline,
+  eyebrow: DEFAULT_SITE_COPY.brand.eyebrow,
+  whisperHint: DEFAULT_SITE_COPY.hero.whisperHint,
   manifesto: {
-    en: ["Few words.", "Let the work speak.", "Only what holds."],
-    fr: ["Peu de mots.", "Le travail parle.", "Seul ce qui tient."],
+    en: DEFAULT_SITE_COPY.manifesto.en,
+    fr: DEFAULT_SITE_COPY.manifesto.fr,
   },
-  everywhere: {
-    en: "@by4rk, everywhere.",
-    fr: "@by4rk, partout.",
-  },
-  status: {
-    live: { en: "Shipped", fr: "Livré" },
-    building: { en: "In progress", fr: "En chantier" },
-    draft: { en: "Draft", fr: "Brouillon" },
-    archived: { en: "Archive", fr: "Archive" },
-  },
-  sections: {
-    projects: {
-      kicker: { en: "01 · Selected work", fr: "01 · Travaux choisis" },
-      title: { en: "Projects", fr: "Projets" },
-      sub: { en: "Shown when ready.", fr: "Montrés une fois prêts." },
-      all: { en: "All projects →", fr: "Tous les projets →" },
-      back: { en: "← All projects", fr: "← Tous les projets" },
-      idea: { en: "The idea", fr: "L'idée" },
-      craft: { en: "How it holds", fr: "Comment ça tient" },
-    },
-    demos: {
-      kicker: { en: "02 · Live demos", fr: "02 · Démos vivantes" },
-      title: { en: "Demos", fr: "Démos" },
-      sub: { en: "Things that actually run.", fr: "Des pièces qui tournent vraiment." },
-      all: { en: "Explore demos →", fr: "Explorer les démos →" },
-      embedded: { en: "Embedded · In-site", fr: "Intégrée · Dans le site" },
-      external: { en: "Standalone · Container", fr: "Autonome · Conteneur" },
-    },
-    notes: {
-      kicker: { en: "03 / NOTES", fr: "03 / NOTES" },
-      title: { en: "Field notes", fr: "Journal" },
-      sub: { en: "Short thoughts on code, form, restraint.", fr: "Courtes notes sur le code, la forme, la retenue." },
-      all: { en: "All notes →", fr: "Toutes les notes →" },
-      back: { en: "← Field notes", fr: "← Journal" },
-    },
-    now: {
-      kicker: { en: "04 / NOW", fr: "04 / MAINTENANT" },
-      title: { en: "Now", fr: "En ce moment" },
-      lead: {
-        en: "Rebuilding 4rk.app as a living workshop. Shipping interactive demos across web, shaders, and small backend engines.",
-        fr: "Refonte de 4rk.app en atelier vivant. Déploiement de démos interactives entre web, shaders et petits moteurs serveur.",
-      },
-      updated: { en: "Updated Dec 2026", fr: "Mis à jour déc. 2026" },
-      logTitle: { en: "Current focus", fr: "Chantiers en cours" },
-    },
-    services: {
-      kicker: { en: "05 / SERVICES", fr: "05 / SERVICES" },
-      title: { en: "Work together", fr: "Travailler ensemble" },
-      sub: { en: "Selective engagements. Direct execution.", fr: "Missions choisies. Exécution directe." },
-      cta: { en: "Start a conversation →", fr: "Écrire pour un projet →" },
-    },
-    about: {
-      kicker: { en: "06 / ABOUT", fr: "06 / À PROPOS" },
-      title: { en: "About", fr: "À propos" },
-      body: {
-        en: "Ark is an independent software and design workshop. Web applications, bespoke interfaces, and technical prototypes — shaped in silence until they hold.",
-        fr: "Ark est un atelier indépendant de développement et de design. Applications web, interfaces sur mesure et prototypes techniques — façonnés en silence jusqu'à tenir.",
-      },
-    },
-    contact: {
-      kicker: { en: "07 / CONTACT", fr: "07 / CONTACT" },
-      title: { en: "Write", fr: "Écrire" },
-      sub: {
-        en: "Short messages preferred. I reply when I have something useful to say.",
-        fr: "Messages courts préférés. Je réponds quand j'ai quelque chose d'utile à dire.",
-      },
-      copied: { en: "Copied", fr: "Copié" },
-      copyHint: { en: "Click to copy", fr: "Cliquer pour copier" },
-    },
-  },
+  everywhere: DEFAULT_SITE_COPY.brand.everywhere,
+  status: STATUS_LABELS,
+  sections: DEFAULT_SITE_COPY.sections,
 } as const;

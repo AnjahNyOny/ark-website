@@ -2,6 +2,7 @@ import { config } from "dotenv";
 import postgres from "postgres";
 import { drizzle } from "drizzle-orm/postgres-js";
 import * as schema from "./schema.ts";
+import { DEFAULT_SITE_COPY } from "./site-copy.ts";
 
 config({ path: "../../.env" });
 
@@ -10,6 +11,8 @@ if (!url) {
   console.error("DATABASE_URL manquant — configure .env à la racine du projet.");
   process.exit(1);
 }
+
+const force = process.argv.includes("--force");
 
 const sql = postgres(url, { max: 1, prepare: false });
 const db = drizzle(sql, { schema });
@@ -179,58 +182,217 @@ const INITIAL_DEMOS = [
   },
 ];
 
+const INITIAL_NOTES = [
+  {
+    slug: "why-the-keystone-is-missing",
+    dateLabel: "2026.12",
+    readTime: "3 min",
+    titleEn: "Why the keystone is missing",
+    titleFr: "Pourquoi la clé de voûte manque",
+    excerptEn: "Tension holds an arch together. Leaving the center open keeps the work honest.",
+    excerptFr: "La tension fait tenir l'arche. Laisser le sommet ouvert garde le travail honnête.",
+    bodyEn: [
+      "In stone architecture, the keystone locks the vault. Remove it and the structure should fail.",
+      "In the Ark mark, the gap stays open on purpose. It is a reminder that craft is never finished — it holds only through precision and tension.",
+      "What leaves the studio should carry that same restraint: nothing extra, nothing loose, every piece earning its place.",
+    ].join("\n\n"),
+    bodyFr: [
+      "En architecture de pierre, la clé de voûte verrouille l'arche. Sans elle, la structure devrait céder.",
+      "Dans le signe d'Ark, le sommet reste ouvert volontairement. C'est un rappel que le travail ne tient que par sa précision et sa tension.",
+      "Tout ce qui sort de l'atelier suit cette retenue : rien de superflu, rien de lâche, chaque pièce mérite sa place.",
+    ].join("\n\n"),
+    status: "live" as const,
+    sortOrder: 1,
+  },
+  {
+    slug: "interfaces-like-hardware",
+    dateLabel: "2026.11",
+    readTime: "4 min",
+    titleEn: "Interfaces that feel like hardware",
+    titleFr: "Des interfaces qui répondent comme du matériel",
+    excerptEn: "Why a 140ms detent and real inertia beat every decorative parallax.",
+    excerptFr: "Pourquoi un cran de 140 ms et une vraie inertie valent mieux qu'un parallaxe décoratif.",
+    bodyEn: [
+      "Good physical objects answer your hand immediately. A rotary encoder clicks. A fan blade coasts after you let go.",
+      "Most web motion ignores physics. Elements fade uniformly without weight or memory.",
+      "When every control has its own honest response — and stays quiet when untouched — minimalism stops feeling empty and starts feeling alive.",
+    ].join("\n\n"),
+    bodyFr: [
+      "Un bon objet physique répond immédiatement à la main. Un encodeur crante. Une pale continue de tourner sur son élan.",
+      "La plupart des animations web ignorent la physique : tout apparaît en fondu, sans poids ni mémoire.",
+      "Quand chaque commande a sa réponse propre — et reste silencieuse au repos — le minimalisme cesse d'être vide et devient vivant.",
+    ].join("\n\n"),
+    status: "live" as const,
+    sortOrder: 2,
+  },
+  {
+    slug: "discipline-of-one-red",
+    dateLabel: "2026.10",
+    readTime: "2 min",
+    titleEn: "The discipline of one accent color",
+    titleFr: "La discipline d'une seule couleur d'accent",
+    excerptEn: "When red appears once per viewport, the eye knows immediately what is alive.",
+    excerptFr: "Quand le rouge n'apparaît qu'une fois par écran, l'œil sait tout de suite ce qui vit.",
+    bodyEn: [
+      "Ink black carries the room. Off-white holds the text. Sand softens the coldness of pure grey.",
+      "Ark red is reserved for a single point of attention: a live status indicator, a final period, an active signal.",
+      "Use it twice and it becomes decoration. Use it once and it becomes a signature.",
+    ].join("\n\n"),
+    bodyFr: [
+      "Le noir encre porte l'espace. Le blanc cassé tient le texte. Le sable adoucit la froideur du gris pur.",
+      "Le rouge Ark est réservé à un seul point d'attention : un voyant actif, un point final, un signal vivant.",
+      "Utilisé deux fois, il devient décoratif. Utilisé une seule fois, il devient une signature.",
+    ].join("\n\n"),
+    status: "live" as const,
+    sortOrder: 3,
+  },
+];
+
+const INITIAL_NOW_ENTRIES = [
+  {
+    dateLabel: "2026.12",
+    textEn: "Rebuilding 4rk.app as a living workshop on Next.js, Neon Postgres, and isolated demo containers.",
+    textFr: "Refonte de 4rk.app en atelier vivant sur Next.js, Neon Postgres et conteneurs de démos isolés.",
+    visible: true,
+    sortOrder: 1,
+  },
+  {
+    dateLabel: "2026.12",
+    textEn: "Experimenting with motion tooling (motionLab) and native mobile craft.",
+    textFr: "Expérimentations autour du mouvement (motionLab) et du développement mobile natif.",
+    visible: true,
+    sortOrder: 2,
+  },
+  {
+    dateLabel: "2026.11",
+    textEn: "Iterating on Alarobia (3D customization), Henoy (native music), and Jereo (low-bandwidth WebRTC).",
+    textFr: "Itérations sur Alarobia (personnalisation 3D), Henoy (musique native) et Jereo (WebRTC bas débit).",
+    visible: true,
+    sortOrder: 3,
+  },
+];
+
+const INITIAL_SERVICES = [
+  {
+    code: "S-01",
+    titleEn: "Product Engineering",
+    titleFr: "Ingénierie Produit",
+    detailEn: "Full-stack web apps built from zero to production. Next.js, TypeScript, Postgres, real-time systems.",
+    detailFr: "Applications web complètes de zéro à la production. Next.js, TypeScript, Postgres, temps réel.",
+    deliverableEn: "Shipped codebase",
+    deliverableFr: "Code en production",
+    visible: true,
+    sortOrder: 1,
+  },
+  {
+    code: "S-02",
+    titleEn: "Design Engineering & Motion",
+    titleFr: "Design Engineering & Mouvement",
+    detailEn: "High-craft interfaces, micro-interactions, custom SVG/WebGL instruments, and cohesive design systems.",
+    detailFr: "Interfaces soignées, micro-interactions, instruments SVG/WebGL sur mesure et systèmes de design.",
+    deliverableEn: "Interactive UI system",
+    deliverableFr: "Système UI interactif",
+    visible: true,
+    sortOrder: 2,
+  },
+  {
+    code: "S-03",
+    titleEn: "Prototypes & Technical Demos",
+    titleFr: "Prototypes & Démos Techniques",
+    detailEn: "Fast, working proof-of-concepts to test an idea, pitch investors, or launch a flagship feature.",
+    detailFr: "Preuves de concept fonctionnelles pour valider une idée, convaincre ou lancer une fonction phare.",
+    deliverableEn: "Live demo in 1–2 weeks",
+    deliverableFr: "Démo live en 1–2 sem.",
+    visible: true,
+    sortOrder: 3,
+  },
+];
+
+const INITIAL_SOCIALS = [
+  { slug: "x", label: "X", href: "https://x.com/by4rk", iconKey: "x", visible: true, sortOrder: 1 },
+  { slug: "instagram", label: "Instagram", href: "https://www.instagram.com/by4rk", iconKey: "instagram", visible: true, sortOrder: 2 },
+  { slug: "tiktok", label: "TikTok", href: "https://www.tiktok.com/@by4rk", iconKey: "tiktok", visible: true, sortOrder: 3 },
+  { slug: "facebook", label: "Facebook", href: "https://www.facebook.com/by4rk", iconKey: "facebook", visible: true, sortOrder: 4 },
+  { slug: "pinterest", label: "Pinterest", href: "https://www.pinterest.com/by4rk", iconKey: "pinterest", visible: true, sortOrder: 5 },
+];
+
 async function main() {
   for (const p of INITIAL_PROJECTS) {
-    await db
-      .insert(schema.projects)
-      .values(p)
-      .onConflictDoUpdate({
+    const query = db.insert(schema.projects).values(p);
+    if (force) {
+      await query.onConflictDoUpdate({
         target: schema.projects.slug,
-        set: {
-          title: p.title,
-          year: p.year,
-          mark: p.mark,
-          categoryEn: p.categoryEn,
-          categoryFr: p.categoryFr,
-          summaryEn: p.summaryEn,
-          summaryFr: p.summaryFr,
-          ideaEn: p.ideaEn,
-          ideaFr: p.ideaFr,
-          craftEn: p.craftEn,
-          craftFr: p.craftFr,
-          stack: p.stack,
-          status: p.status,
-          liveUrl: p.liveUrl,
-          repoUrl: p.repoUrl,
-          featured: p.featured,
-          sortOrder: p.sortOrder,
-          updatedAt: new Date(),
-        },
+        set: { ...p, updatedAt: new Date() },
       });
+    } else {
+      await query.onConflictDoNothing({ target: schema.projects.slug });
+    }
   }
 
   for (const d of INITIAL_DEMOS) {
-    await db
-      .insert(schema.demos)
-      .values(d)
-      .onConflictDoUpdate({
+    const query = db.insert(schema.demos).values(d);
+    if (force) {
+      await query.onConflictDoUpdate({
         target: schema.demos.slug,
-        set: {
-          title: d.title,
-          mark: d.mark,
-          runtime: d.runtime,
-          summaryEn: d.summaryEn,
-          summaryFr: d.summaryFr,
-          kind: d.kind,
-          url: d.url,
-          stack: d.stack,
-          status: d.status,
-          sortOrder: d.sortOrder,
-        },
+        set: { ...d, updatedAt: new Date() },
       });
+    } else {
+      await query.onConflictDoNothing({ target: schema.demos.slug });
+    }
   }
 
-  console.log(`Seed terminé : ${INITIAL_PROJECTS.length} projets, ${INITIAL_DEMOS.length} démos.`);
+  for (const n of INITIAL_NOTES) {
+    const query = db.insert(schema.notes).values(n);
+    if (force) {
+      await query.onConflictDoUpdate({
+        target: schema.notes.slug,
+        set: { ...n, updatedAt: new Date() },
+      });
+    } else {
+      await query.onConflictDoNothing({ target: schema.notes.slug });
+    }
+  }
+
+  const existingNow = await db.select({ id: schema.nowEntries.id }).from(schema.nowEntries).limit(1);
+  if (existingNow.length === 0 || force) {
+    if (force) await db.delete(schema.nowEntries);
+    await db.insert(schema.nowEntries).values(INITIAL_NOW_ENTRIES);
+  }
+
+  const existingServices = await db.select({ id: schema.services.id }).from(schema.services).limit(1);
+  if (existingServices.length === 0 || force) {
+    if (force) await db.delete(schema.services);
+    await db.insert(schema.services).values(INITIAL_SERVICES);
+  }
+
+  for (const s of INITIAL_SOCIALS) {
+    const query = db.insert(schema.socialLinks).values(s);
+    if (force) {
+      await query.onConflictDoUpdate({
+        target: schema.socialLinks.slug,
+        set: { ...s, updatedAt: new Date() },
+      });
+    } else {
+      await query.onConflictDoNothing({ target: schema.socialLinks.slug });
+    }
+  }
+
+  const settingsQuery = db.insert(schema.siteSettings).values({
+    id: "default",
+    data: DEFAULT_SITE_COPY,
+  });
+  if (force) {
+    await settingsQuery.onConflictDoUpdate({
+      target: schema.siteSettings.id,
+      set: { data: DEFAULT_SITE_COPY, updatedAt: new Date() },
+    });
+  } else {
+    await settingsQuery.onConflictDoNothing({ target: schema.siteSettings.id });
+  }
+
+  console.log(
+    `Seed terminé (${force ? "force" : "safe"}) : ${INITIAL_PROJECTS.length} projets, ${INITIAL_DEMOS.length} démos, ${INITIAL_NOTES.length} notes, ${INITIAL_NOW_ENTRIES.length} now, ${INITIAL_SERVICES.length} services, ${INITIAL_SOCIALS.length} réseaux, site_settings.`,
+  );
   await sql.end();
 }
 

@@ -1,8 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getNoteBySlug } from "@/lib/content";
-import { COPY, isLang } from "@/lib/i18n";
+import { getNoteBySlug, getSiteSettings } from "@/lib/content";
+import { isLang } from "@/lib/i18n";
 import styles from "../../subpage.module.css";
+
+export const dynamic = "force-dynamic";
 
 export default async function NoteDetailPage({
   params,
@@ -11,13 +13,13 @@ export default async function NoteDetailPage({
 }) {
   const { lang, slug } = await params;
   if (!isLang(lang)) notFound();
-  const note = getNoteBySlug(slug);
+  const [note, settings] = await Promise.all([getNoteBySlug(slug), getSiteSettings()]);
   if (!note) notFound();
 
   return (
     <article className={styles.wrap}>
       <Link href={`/${lang}/notes`} className={styles.back}>
-        {COPY.sections.notes.back[lang]}
+        {settings.sections.notes.back[lang]}
       </Link>
       <span className={styles.kicker}>
         {note.date} · {note.readTime}

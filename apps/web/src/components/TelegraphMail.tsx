@@ -6,14 +6,22 @@ import styles from "./TelegraphMail.module.css";
 
 interface Props {
   lang: Lang;
+  email?: string;
+  copiedLabel?: string;
+  copyHintLabel?: string;
 }
 
-export function TelegraphMail({ lang }: Props) {
+export function TelegraphMail({
+  lang,
+  email = "contact@4rk.app",
+  copiedLabel,
+  copyHintLabel,
+}: Props) {
   const [copied, setCopied] = useState(false);
 
   const copyMail = async () => {
     try {
-      await navigator.clipboard.writeText("contact@4rk.app");
+      await navigator.clipboard.writeText(email);
     } catch {
       /* fallback silencieux */
     }
@@ -23,9 +31,11 @@ export function TelegraphMail({ lang }: Props) {
 
   return (
     <button type="button" className={styles.mailBtn} onClick={copyMail}>
-      <span>contact@4rk.app</span>
+      <span>{email}</span>
       <span className={styles.mailHint}>
-        {copied ? COPY.sections.contact.copied[lang] : COPY.sections.contact.copyHint[lang]}
+        {copied
+          ? (copiedLabel ?? COPY.sections.contact.copied[lang])
+          : (copyHintLabel ?? COPY.sections.contact.copyHint[lang])}
       </span>
     </button>
   );

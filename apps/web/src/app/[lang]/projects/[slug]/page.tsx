@@ -2,8 +2,8 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AppMark } from "@/components/AppMarks";
 import { ProjectVisual } from "@/components/ProjectVisual";
-import { getProjectBySlug } from "@/lib/content";
-import { COPY, isLang } from "@/lib/i18n";
+import { getProjectBySlug, getSiteSettings } from "@/lib/content";
+import { isLang, STATUS_LABELS } from "@/lib/i18n";
 import styles from "../../subpage.module.css";
 
 export const dynamic = "force-dynamic";
@@ -15,20 +15,22 @@ export default async function ProjectDetailPage({
 }) {
   const { lang, slug } = await params;
   if (!isLang(lang)) notFound();
-  const project = await getProjectBySlug(slug);
+  const [project, settings] = await Promise.all([getProjectBySlug(slug), getSiteSettings()]);
   if (!project) notFound();
+
+  const sec = settings.sections.projects;
 
   return (
     <article className={styles.wrap}>
       <Link href={`/${lang}/projects`} className={styles.back}>
-        {COPY.sections.projects.back[lang]}
+        {sec.back[lang]}
       </Link>
       <span className={styles.kicker}>
         {project.code} · {project.category[lang]}
       </span>
       <div className={styles.titleRow}>
         <span className={styles.titleBadge}>
-          <AppMark id={project.visual} />
+          <AppMark id={project.visual} customSvg={project.iconSvg} />
         </span>
         <h1 className={styles.title} style={{ marginBottom: 0 }}>
           {project.title}
@@ -49,7 +51,7 @@ export default async function ProjectDetailPage({
         </div>
         <div className={styles.specCell}>
           <span className={styles.specLabel}>{lang === "en" ? "Status" : "Statut"}</span>
-          <span className={styles.specVal}>{COPY.status[project.status][lang]}</span>
+          <span className={styles.specVal}>{STATUS_LABELS[project.status][lang]}</span>
         </div>
         <div className={styles.specCell}>
           <span className={styles.specLabel}>Stack</span>
@@ -58,18 +60,18 @@ export default async function ProjectDetailPage({
       </div>
 
       <div className={styles.frame}>
-        <ProjectVisual kind={project.visual} />
+        <ProjectVisual kind={project.visual} customSvg={project.iconSvg} />
         <span className={styles.frameCode}>{project.code}</span>
       </div>
 
       <div className={styles.detailBody}>
         <div>
-          <h2>{COPY.sections.projects.idea[lang]}</h2>
+          <h2>{sec.idea[lang]}</h2>
           <p>{project.idea[lang]}</p>
         </div>
         {project.craft[lang] && (
           <div>
-            <h2>{COPY.sections.projects.craft[lang]}</h2>
+            <h2>{sec.craft[lang]}</h2>
             <p>{project.craft[lang]}</p>
           </div>
         )}

@@ -1,16 +1,30 @@
-import type { AppMarkId } from "@/lib/content";
+import type { AppMarkId } from "@/lib/i18n";
+import { sanitizeSvg } from "@/lib/svg";
 
 interface MarkProps {
   id: AppMarkId;
+  customSvg?: string | null;
   className?: string;
 }
 
 /**
  * Versions « Ark » des logos de chaque application :
- * Géométrie architecturale monochrome (#F4F2EE) + touche sable (#D6C7AE),
- * reprenant la silhouette d'origine de chaque app avec la retenue et les brèches ouvertes d'Ark.
+ * Si `customSvg` est fourni (depuis /admin), affiche le SVG personnalisé assaini ;
+ * sinon affiche le glyphe architectural monochrome (#F4F2EE) + touche sable (#D6C7AE).
  */
-export function AppMark({ id, className }: MarkProps) {
+export function AppMark({ id, customSvg, className }: MarkProps) {
+  const safeCustom = customSvg ? sanitizeSvg(customSvg) : null;
+  if (safeCustom) {
+    return (
+      <span
+        className={className}
+        style={{ display: "contents" }}
+        aria-hidden="true"
+        dangerouslySetInnerHTML={{ __html: safeCustom }}
+      />
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 64 64"
@@ -25,11 +39,8 @@ export function AppMark({ id, className }: MarkProps) {
       {/* Alarobia — étiquette de prix (icon.svg) revisitée en version Ark avec A sans clé de voûte + r */}
       {id === "alarobia" && (
         <>
-          {/* Contour étiquette avec brèche ouverte façon clé de voûte sur l'arête haute */}
           <path d="M29 14H17.5L7 32L17.5 50H53A4 4 0 0 0 57 46V18A4 4 0 0 0 53 14H35" />
-          {/* Œillet sable */}
           <circle cx="16.5" cy="32" r="2.6" stroke="#D6C7AE" />
-          {/* Monogramme "Ar" en géométrie Ark */}
           <path d="M25.5 40V31.5A5.5 5.5 0 0 1 30 26.1" stroke="#D6C7AE" />
           <path d="M36.5 40V31.5A5.5 5.5 0 0 0 32 26.1" stroke="#D6C7AE" />
           <path d="M43 40V27.5M43 32A4.5 4.5 0 0 1 48.5 28" />
@@ -39,50 +50,41 @@ export function AppMark({ id, className }: MarkProps) {
       {/* Doobleo — micro de studio rétro (favicon.svg) en lignes Ark */}
       {id === "doobleo" && (
         <>
-          {/* Capsule micro avec sommet ouvert (missing keystone) */}
           <path d="M22 33V20A10 10 0 0 1 30 10.2" />
           <path d="M42 33V20A10 10 0 0 0 34 10.2" />
           <path d="M22 33A10 10 0 0 0 42 33" />
-          {/* Grille acoustique sable */}
           <line x1="26" y1="20" x2="38" y2="20" stroke="#D6C7AE" />
           <line x1="26" y1="26" x2="38" y2="26" stroke="#D6C7AE" />
           <line x1="26" y1="32" x2="38" y2="32" stroke="#D6C7AE" />
-          {/* Berceau et pied */}
           <path d="M16 32A16 16 0 0 0 48 32" strokeOpacity="0.65" />
           <line x1="32" y1="48" x2="32" y2="55" />
           <path d="M22 55H42" stroke="#D6C7AE" />
         </>
       )}
 
-      {/* Henoy — casque en forme de h minuscule (icone-casque.jpg) en version Ark à arceau ouvert */}
+      {/* Henoy — casque en forme de h minuscule en version Ark à arceau ouvert */}
       {id === "henoy" && (
         <>
-          {/* Hampe haute du h + moitié gauche de l'arceau jusqu'à la brèche clé de voûte */}
           <path d="M20 11V40" />
           <path d="M20 39A12 12 0 0 1 29.6 27.2" />
-          {/* Moitié droite de l'arceau après la brèche */}
           <path d="M34.4 27.2A12 12 0 0 1 44 39V40" />
-          {/* Écouteurs gélules en sable */}
           <rect x="16.2" y="40" width="7.6" height="13" rx="3.8" stroke="#D6C7AE" />
           <rect x="40.2" y="40" width="7.6" height="13" rx="3.8" stroke="#D6C7AE" />
         </>
       )}
 
-      {/* Jereo — œil minimaliste (favicon.svg) avec sommet brisé Ark + iris sable */}
+      {/* Jereo — œil minimaliste avec sommet brisé Ark + iris sable */}
       {id === "jereo" && (
         <>
-          {/* Paupière supérieure brisée à la clé de voûte */}
           <path d="M8 32C13 23.5 21 18.5 29.5 18" />
           <path d="M56 32C51 23.5 43 18.5 34.5 18" />
-          {/* Paupière inférieure */}
           <path d="M8 32C13.5 40.5 22 46 32 46C42 46 50.5 40.5 56 32" />
-          {/* Iris sable et pupille */}
           <circle cx="32" cy="32" r="8.5" stroke="#D6C7AE" />
           <circle cx="32" cy="32" r="2.6" fill="#D6C7AE" stroke="none" />
         </>
       )}
 
-      {/* Sacred Timeline (Marvel) — anneau temporel brisé + axe et branches nexus sable */}
+      {/* Sacred Timeline — anneau temporel brisé + axe et branches nexus sable */}
       {id === "sacred-timeline" && (
         <>
           <path d="M29.5 11.2A21 21 0 1 0 34.5 11.2" strokeOpacity="0.6" />
@@ -93,7 +95,7 @@ export function AppMark({ id, className }: MarkProps) {
         </>
       )}
 
-      {/* Madapoly — plateau losange isométrique ouvert + dé / marqueur sable */}
+      {/* Madapoly — plateau losange isométrique ouvert + marqueur sable */}
       {id === "madapoly" && (
         <>
           <path d="M29 10L10 29L32 51L54 29L35 10" />
@@ -110,12 +112,11 @@ export function AppMark({ id, className }: MarkProps) {
           <path d="M16 49V27A16 16 0 0 1 29.5 11.2" />
           <path d="M48 49V27A16 16 0 0 0 34.5 11.2" />
           <path d="M16 49L26 53H38L48 49" strokeOpacity="0.6" />
-          {/* Visière en T */}
           <path d="M22 30H42M32 30V45" stroke="#D6C7AE" />
         </>
       )}
 
-      {/* Lalao — salle de mini-jeux 4 joueurs (croix ouverte + 4 nœuds joueurs sable) */}
+      {/* Lalao — salle de mini-jeux 4 joueurs */}
       {id === "lalao" && (
         <>
           <path d="M32 10V24M32 40V54M10 32H24M40 32H54" />

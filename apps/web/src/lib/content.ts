@@ -1,15 +1,33 @@
-import { asc, demos as demosTable, getDb, inArray, projects as projectsTable } from "@ark/db";
-import type { Lang } from "./i18n";
+import { cache } from "react";
+import { revalidatePath } from "next/cache";
+import {
+  asc,
+  DEFAULT_SITE_COPY,
+  demos as demosTable,
+  desc,
+  eq,
+  getDb,
+  inArray,
+  mergeSiteCopy,
+  notes as notesTable,
+  nowEntries as nowEntriesTable,
+  projects as projectsTable,
+  services as servicesTable,
+  siteSettings as siteSettingsTable,
+  socialLinks as socialLinksTable,
+  type SiteCopyData,
+} from "@ark/db";
+import {
+  APP_MARK_IDS,
+  SOCIALS,
+  type AppMarkId,
+  type Lang,
+  type SocialIconKey,
+} from "./i18n";
+import { sanitizeSvg } from "./svg";
 
-export type AppMarkId =
-  | "alarobia"
-  | "doobleo"
-  | "henoy"
-  | "jereo"
-  | "sacred-timeline"
-  | "madapoly"
-  | "knighty"
-  | "lalao";
+export type { AppMarkId, SiteCopyData };
+export { APP_MARK_IDS };
 
 export interface SiteProject {
   slug: string;
@@ -25,6 +43,7 @@ export interface SiteProject {
   liveUrl?: string | null;
   repoUrl?: string | null;
   visual: AppMarkId;
+  iconSvg?: string | null;
 }
 
 export interface SiteDemo {
@@ -37,6 +56,7 @@ export interface SiteDemo {
   url?: string | null;
   status: "live" | "building";
   mark: AppMarkId;
+  iconSvg?: string | null;
 }
 
 export interface SiteNote {
@@ -49,10 +69,26 @@ export interface SiteNote {
 }
 
 export interface SiteService {
+  id: string;
   code: string;
   title: Record<Lang, string>;
   detail: Record<Lang, string>;
   deliverable: Record<Lang, string>;
+}
+
+export interface SiteNowItem {
+  id: string;
+  date: string;
+  text: Record<Lang, string>;
+}
+
+export interface SiteSocial {
+  id: string;
+  slug: string;
+  label: string;
+  href: string;
+  iconKey: SocialIconKey;
+  iconSvg?: string | null;
 }
 
 export const FALLBACK_PROJECTS: SiteProject[] = [
@@ -285,6 +321,7 @@ export const NOTES: SiteNote[] = [
 
 export const SERVICES: SiteService[] = [
   {
+    id: "fallback-s1",
     code: "S-01",
     title: { en: "Product Engineering", fr: "Ingénierie Produit" },
     detail: {
@@ -294,6 +331,7 @@ export const SERVICES: SiteService[] = [
     deliverable: { en: "Shipped codebase", fr: "Code en production" },
   },
   {
+    id: "fallback-s2",
     code: "S-02",
     title: { en: "Design Engineering & Motion", fr: "Design Engineering & Mouvement" },
     detail: {
@@ -303,6 +341,7 @@ export const SERVICES: SiteService[] = [
     deliverable: { en: "Interactive UI system", fr: "Système UI interactif" },
   },
   {
+    id: "fallback-s3",
     code: "S-03",
     title: { en: "Prototypes & Technical Demos", fr: "Prototypes & Démos Techniques" },
     detail: {
@@ -313,8 +352,9 @@ export const SERVICES: SiteService[] = [
   },
 ];
 
-export const NOW_ITEMS: { date: string; text: Record<Lang, string> }[] = [
+export const NOW_ITEMS: SiteNowItem[] = [
   {
+    id: "fallback-now-1",
     date: "2026.12",
     text: {
       en: "Rebuilding 4rk.app as a living workshop on Next.js, Neon Postgres, and isolated demo containers.",
@@ -322,6 +362,7 @@ export const NOW_ITEMS: { date: string; text: Record<Lang, string> }[] = [
     },
   },
   {
+    id: "fallback-now-2",
     date: "2026.12",
     text: {
       en: "Experimenting with motion tooling (motionLab) and native mobile craft.",
@@ -329,6 +370,7 @@ export const NOW_ITEMS: { date: string; text: Record<Lang, string> }[] = [
     },
   },
   {
+    id: "fallback-now-3",
     date: "2026.11",
     text: {
       en: "Iterating on Alarobia (3D customization), Henoy (native music), and Jereo (low-bandwidth WebRTC).",
@@ -337,20 +379,39 @@ export const NOW_ITEMS: { date: string; text: Record<Lang, string> }[] = [
   },
 ];
 
+export const FALLBACK_SOCIALS: SiteSocial[] = SOCIALS.map((s) => ({
+  id: `fallback-${s.id}`,
+  slug: s.id,
+  label: s.label,
+  href: s.href,
+  iconKey: s.iconKey,
+  iconSvg: null,
+}));
+
 const PROJECT_MARKS: AppMarkId[] = ["alarobia", "doobleo", "henoy", "jereo", "sacred-timeline"];
 const DEMO_MARKS: AppMarkId[] = ["madapoly", "knighty", "lalao"];
 
 function pickMark(slug: string, fallbackList: AppMarkId[], index: number): AppMarkId {
-  const all: AppMarkId[] = [...PROJECT_MARKS, ...DEMO_MARKS];
-  if (all.includes(slug as AppMarkId)) return slug as AppMarkId;
+  if ((APP_MARK_IDS as readonly string[]).includes(slug)) return slug as AppMarkId;
   return fallbackList[index % fallbackList.length] ?? "alarobia";
 }
 
-/**
- * Lit les projets depuis Postgres si DATABASE_URL est configuré et contient des lignes,
- * sinon retombe proprement sur les projets réels issus de GitHub.
- */
-export async function getProjects(): Promise<SiteProject[]> {
+function splitParagraphs(text: string): string[] {
+  return text
+    .split(/\r?\n\s*\r?\n/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+}
+
+/** Invalide le cache Next.js sur toutes les routes publiques immédiatement après une sauvegarde admin. */
+export function revalidateSite(): void {
+  revalidatePath("/", "layout");
+  revalidatePath("/en", "layout");
+  revalidatePath("/fr", "layout");
+  revalidatePath("/sitemap.xml");
+}
+
+export const getProjects = cache(async (): Promise<SiteProject[]> => {
   const db = getDb();
   if (!db) return FALLBACK_PROJECTS;
   try {
@@ -358,8 +419,8 @@ export async function getProjects(): Promise<SiteProject[]> {
       .select()
       .from(projectsTable)
       .where(inArray(projectsTable.status, ["live", "building"]))
-      .orderBy(asc(projectsTable.sortOrder));
-    if (rows.length === 0) return FALLBACK_PROJECTS;
+      .orderBy(asc(projectsTable.sortOrder), asc(projectsTable.createdAt));
+    if (rows.length === 0) return [];
     return rows.map((r, i) => ({
       slug: r.slug,
       code: String(i + 1).padStart(2, "0"),
@@ -374,18 +435,19 @@ export async function getProjects(): Promise<SiteProject[]> {
       liveUrl: r.liveUrl,
       repoUrl: r.repoUrl,
       visual: pickMark(r.mark || r.slug, PROJECT_MARKS, i),
+      iconSvg: sanitizeSvg(r.iconSvg),
     }));
   } catch {
     return FALLBACK_PROJECTS;
   }
-}
+});
 
 export async function getProjectBySlug(slug: string): Promise<SiteProject | null> {
   const list = await getProjects();
   return list.find((p) => p.slug === slug) ?? null;
 }
 
-export async function getDemos(): Promise<SiteDemo[]> {
+export const getDemos = cache(async (): Promise<SiteDemo[]> => {
   const db = getDb();
   if (!db) return FALLBACK_DEMOS;
   try {
@@ -393,8 +455,8 @@ export async function getDemos(): Promise<SiteDemo[]> {
       .select()
       .from(demosTable)
       .where(inArray(demosTable.status, ["live", "building"]))
-      .orderBy(asc(demosTable.sortOrder));
-    if (rows.length === 0) return FALLBACK_DEMOS;
+      .orderBy(asc(demosTable.sortOrder), asc(demosTable.createdAt));
+    if (rows.length === 0) return [];
     return rows.map((r, i) => ({
       slug: r.slug,
       code: `D-${String(i + 1).padStart(2, "0")}`,
@@ -405,12 +467,122 @@ export async function getDemos(): Promise<SiteDemo[]> {
       url: r.url,
       status: r.status === "building" ? "building" : "live",
       mark: pickMark(r.mark || r.slug, DEMO_MARKS, i),
+      iconSvg: sanitizeSvg(r.iconSvg),
     }));
   } catch {
     return FALLBACK_DEMOS;
   }
+});
+
+export const getNotes = cache(async (): Promise<SiteNote[]> => {
+  const db = getDb();
+  if (!db) return NOTES;
+  try {
+    const rows = await db
+      .select()
+      .from(notesTable)
+      .where(eq(notesTable.status, "live"))
+      .orderBy(asc(notesTable.sortOrder), desc(notesTable.createdAt));
+    if (rows.length === 0) return [];
+    return rows.map((r) => ({
+      slug: r.slug,
+      date: r.dateLabel,
+      readTime: r.readTime,
+      title: { en: r.titleEn, fr: r.titleFr },
+      excerpt: { en: r.excerptEn, fr: r.excerptFr },
+      body: {
+        en: splitParagraphs(r.bodyEn),
+        fr: splitParagraphs(r.bodyFr),
+      },
+    }));
+  } catch {
+    return NOTES;
+  }
+});
+
+export async function getNoteBySlug(slug: string): Promise<SiteNote | null> {
+  const list = await getNotes();
+  return list.find((n) => n.slug === slug) ?? null;
 }
 
-export function getNoteBySlug(slug: string): SiteNote | null {
-  return NOTES.find((n) => n.slug === slug) ?? null;
-}
+export const getNowEntries = cache(async (): Promise<SiteNowItem[]> => {
+  const db = getDb();
+  if (!db) return NOW_ITEMS;
+  try {
+    const rows = await db
+      .select()
+      .from(nowEntriesTable)
+      .where(eq(nowEntriesTable.visible, true))
+      .orderBy(asc(nowEntriesTable.sortOrder), desc(nowEntriesTable.createdAt));
+    if (rows.length === 0) return [];
+    return rows.map((r) => ({
+      id: r.id,
+      date: r.dateLabel,
+      text: { en: r.textEn, fr: r.textFr },
+    }));
+  } catch {
+    return NOW_ITEMS;
+  }
+});
+
+export const getServices = cache(async (): Promise<SiteService[]> => {
+  const db = getDb();
+  if (!db) return SERVICES;
+  try {
+    const rows = await db
+      .select()
+      .from(servicesTable)
+      .where(eq(servicesTable.visible, true))
+      .orderBy(asc(servicesTable.sortOrder), asc(servicesTable.createdAt));
+    if (rows.length === 0) return [];
+    return rows.map((r) => ({
+      id: r.id,
+      code: r.code,
+      title: { en: r.titleEn, fr: r.titleFr },
+      detail: { en: r.detailEn, fr: r.detailFr },
+      deliverable: { en: r.deliverableEn, fr: r.deliverableFr },
+    }));
+  } catch {
+    return SERVICES;
+  }
+});
+
+export const getSocialLinks = cache(async (): Promise<SiteSocial[]> => {
+  const db = getDb();
+  if (!db) return FALLBACK_SOCIALS;
+  try {
+    const rows = await db
+      .select()
+      .from(socialLinksTable)
+      .where(eq(socialLinksTable.visible, true))
+      .orderBy(asc(socialLinksTable.sortOrder), asc(socialLinksTable.createdAt));
+    if (rows.length === 0) return [];
+    return rows.map((r) => ({
+      id: r.id,
+      slug: r.slug,
+      label: r.label,
+      href: r.href,
+      iconKey: (r.iconKey || "custom") as SocialIconKey,
+      iconSvg: sanitizeSvg(r.iconSvg),
+    }));
+  } catch {
+    return FALLBACK_SOCIALS;
+  }
+});
+
+export const getSiteSettings = cache(async (): Promise<SiteCopyData> => {
+  const db = getDb();
+  if (!db) return DEFAULT_SITE_COPY;
+  try {
+    const rows = await db
+      .select()
+      .from(siteSettingsTable)
+      .where(eq(siteSettingsTable.id, "default"))
+      .limit(1);
+    const row = rows[0];
+    if (!row) return DEFAULT_SITE_COPY;
+    return mergeSiteCopy(row.data);
+  } catch {
+    return DEFAULT_SITE_COPY;
+  }
+});
