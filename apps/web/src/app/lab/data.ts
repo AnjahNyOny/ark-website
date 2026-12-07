@@ -66,8 +66,8 @@ export const COPY = {
     fr: "Construit en silence.",
   },
   subline: {
-    en: "Anjah Rakotovao, known as Ark. Software, tools, and interfaces shaped until they hold.",
-    fr: "Anjah Rakotovao, connu sous le nom d'Ark. Logiciels, outils et interfaces façonnés jusqu'à tenir.",
+    en: "Independent workshop. Software, tools, and interfaces shaped until they hold.",
+    fr: "Atelier indépendant. Logiciels, outils et interfaces façonnés jusqu'à tenir.",
   },
   manifesto: {
     en: [
@@ -123,8 +123,8 @@ export const COPY = {
     about: {
       title: { en: "About", fr: "À propos" },
       body: {
-        en: "Ark is the studio of Anjah Rakotovao. Independent engineer and designer crafting durable web applications, bespoke interfaces, and technical prototypes. Based between Montreal and the quiet hours of the night.",
-        fr: "Ark est l'atelier d'Anjah Rakotovao. Ingénieur et designer indépendant concevant des applications web durables, des interfaces sur mesure et des prototypes techniques. Entre Montréal et les heures calmes de la nuit.",
+        en: "Ark is an independent software and design workshop crafting durable web applications, bespoke interfaces, and technical prototypes.",
+        fr: "Ark est un atelier indépendant concevant des applications web durables, des interfaces sur mesure et des prototypes techniques.",
       },
     },
     contact: {

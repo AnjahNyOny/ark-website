@@ -77,7 +77,6 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
     stack: ["Next.js", "TypeScript", "Prisma", "next-intl"],
     status: "live",
     liveUrl: "https://alarobia.vercel.app",
-    repoUrl: "https://github.com/AnjahNyOny/alarobia",
     visual: "alarobia",
   },
   {
@@ -100,7 +99,6 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
     },
     stack: ["Nuxt", "Socket.io", "FFmpeg", "Postgres"],
     status: "live",
-    repoUrl: "https://github.com/AnjahNyOny/doobleo",
     visual: "doobleo",
   },
   {
@@ -167,7 +165,6 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
     },
     stack: ["Vue", "TypeScript", "Pinia", "Supabase"],
     status: "live",
-    repoUrl: "https://github.com/AnjahNyOny/marvel",
     visual: "sacred-timeline",
   },
 ];

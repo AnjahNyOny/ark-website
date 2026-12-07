@@ -10,7 +10,7 @@ export default async function AboutPage({ params }: { params: Promise<{ lang: st
   return (
     <section className={styles.wrap}>
       <span className={styles.kicker}>{COPY.sections.about.kicker[lang]}</span>
-      <h1 className={styles.title}>Anjah Rakotovao — Ark</h1>
+      <h1 className={styles.title}>Ark</h1>
       <p className={styles.lead}>{COPY.tagline[lang]}</p>
 
       <div className={styles.prose}>

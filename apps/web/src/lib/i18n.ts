@@ -53,8 +53,8 @@ export const COPY = {
     fr: "Construit en silence.",
   },
   eyebrow: {
-    en: "ARK · ANJAH RAKOTOVAO",
-    fr: "ARK · ANJAH RAKOTOVAO",
+    en: "ARK · 4RK.APP",
+    fr: "ARK · 4RK.APP",
   },
   whisperHint: {
     en: "Hover highlighted words. Scroll to read.",
@@ -119,8 +119,8 @@ export const COPY = {
       kicker: { en: "06 / ABOUT", fr: "06 / À PROPOS" },
       title: { en: "About", fr: "À propos" },
       body: {
-        en: "Ark is the studio of Anjah Rakotovao. Independent engineer and designer crafting durable web applications, bespoke interfaces, and technical prototypes. Everything shown here is built in silence until it holds.",
-        fr: "Ark est l'atelier d'Anjah Rakotovao. Ingénieur et designer indépendant concevant des applications web durables, des interfaces sur mesure et des prototypes techniques. Tout ce qui est montré ici est construit en silence jusqu'à tenir.",
+        en: "Ark is an independent software and design workshop. Web applications, bespoke interfaces, and technical prototypes — shaped in silence until they hold.",
+        fr: "Ark est un atelier indépendant de développement et de design. Applications web, interfaces sur mesure et prototypes techniques — façonnés en silence jusqu'à tenir.",
       },
     },
     contact: {

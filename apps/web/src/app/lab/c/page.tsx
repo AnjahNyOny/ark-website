@@ -76,7 +76,7 @@ export default function LabDirectionC() {
         <section id="c-home" className={styles.hero}>
           <div className={styles.heroInner}>
             <p className={styles.eyebrow}>
-              <span>ARK · ANJAH RAKOTOVAO</span>
+              <span>ARK · 4RK.APP</span>
               <span>EST. 2026</span>
             </p>
 
