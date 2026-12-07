@@ -72,32 +72,8 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
     visual: "keystone",
   },
   {
-    slug: "araho",
-    code: "02",
-    title: "Araho",
-    year: "2026",
-    category: { en: "Productivity App", fr: "Application Web" },
-    summary: {
-      en: "Time-blocking, session tracking, reflective learning journal, and spaced repetition.",
-      fr: "Time-blocking, suivi de sessions, journal d'apprentissage réflexif et révision espacée.",
-    },
-    idea: {
-      en: "Plan, progress, document. Most productivity apps scatter tasks, timers, and notes across three tools. Araho brings them into one calm daily instrument.",
-      fr: "Planifie, progresse, documente. La plupart des outils dispersent tâches, minuteurs et notes. Araho les réunit dans un seul instrument quotidien, calme et structuré.",
-    },
-    craft: {
-      en: "Local-first architecture powered by Dexie (IndexedDB) synced with Supabase, crafted with the restraint and ergonomics of native desktop tools.",
-      fr: "Architecture local-first avec Dexie (IndexedDB) synchronisée sur Supabase, pensée avec la retenue et l'ergonomie des outils natifs.",
-    },
-    stack: ["React", "TypeScript", "Supabase", "Dexie"],
-    status: "live",
-    liveUrl: "https://araho-six.vercel.app",
-    repoUrl: "https://github.com/AnjahNyOny/araho",
-    visual: "lattice",
-  },
-  {
     slug: "doobleo",
-    code: "03",
+    code: "02",
     title: "Doobleo",
     year: "2026",
     category: { en: "Real-Time Audio · Video", fr: "Doublage Temps Réel" },
@@ -120,7 +96,7 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
   },
   {
     slug: "henoy",
-    code: "04",
+    code: "03",
     title: "Henoy",
     year: "2026",
     category: { en: "Native Apple · Music", fr: "App Musicale · Apple" },
@@ -142,7 +118,7 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
   },
   {
     slug: "jereo",
-    code: "05",
+    code: "04",
     title: "Jereo",
     year: "2026",
     category: { en: "WebRTC · Watch Together", fr: "WebRTC · Cinéma à deux" },
@@ -163,32 +139,8 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
     visual: "cinema",
   },
   {
-    slug: "avadio",
-    code: "06",
-    title: "Avadio",
-    year: "2026",
-    category: { en: "Audio Multiplayer Game", fr: "Jeu Audio Multijoueur" },
-    summary: {
-      en: "The reverse-audio party game — record, flip, guess, online or in the same room.",
-      fr: "Le jeu audio à l'envers — enregistre, inverse, devine, en ligne ou sur place.",
-    },
-    idea: {
-      en: "Record a short phrase, reverse it, and challenge friends to reproduce and decode it. Simple rule, instant chaos, zero friction to join a room.",
-      fr: "Enregistrer une phrase, l'inverser et défier ses amis de la reproduire pour la décoder. Règle immédiate, salons instantanés, en ligne ou en local.",
-    },
-    craft: {
-      en: "Built with React, Web Audio buffer reversal, Firebase real-time rooms, and crisp Framer Motion transitions for mobile and desktop.",
-      fr: "Conçu avec React, inversion de buffers Web Audio, salons temps réel sur Firebase et transitions fluides avec Framer Motion.",
-    },
-    stack: ["React", "Firebase", "Web Audio", "Framer Motion"],
-    status: "live",
-    liveUrl: "https://avadio.vercel.app",
-    repoUrl: "https://github.com/AnjahNyOny/avadio",
-    visual: "wave",
-  },
-  {
     slug: "sacred-timeline",
-    code: "07",
+    code: "05",
     title: "Sacred Timeline",
     year: "2026",
     category: { en: "Tracker · Archive", fr: "Tracker · Archive" },
@@ -213,21 +165,8 @@ export const FALLBACK_PROJECTS: SiteProject[] = [
 
 export const FALLBACK_DEMOS: SiteDemo[] = [
   {
-    slug: "avadio",
-    code: "D-01",
-    title: "Avadio",
-    kind: "external",
-    runtime: "React · Web Audio · Vercel",
-    summary: {
-      en: "Reverse-audio multiplayer guessing game playable directly in the browser.",
-      fr: "Jeu audio à l'envers multijoueur jouable directement dans le navigateur.",
-    },
-    url: "https://avadio.vercel.app",
-    status: "live",
-  },
-  {
     slug: "madapoly",
-    code: "D-02",
+    code: "D-01",
     title: "Madapoly",
     kind: "external",
     runtime: "Expo · React Native · AI Bots",
@@ -240,7 +179,7 @@ export const FALLBACK_DEMOS: SiteDemo[] = [
   },
   {
     slug: "knighty",
-    code: "D-03",
+    code: "D-02",
     title: "Knighty",
     kind: "external",
     runtime: "Godot · WebAssembly · Vercel",
@@ -253,7 +192,7 @@ export const FALLBACK_DEMOS: SiteDemo[] = [
   },
   {
     slug: "ialao",
-    code: "D-04",
+    code: "D-03",
     title: "Ialao",
     kind: "external",
     runtime: "Godot · WebAssembly · Vercel",
@@ -383,8 +322,8 @@ export const NOW_ITEMS: { date: string; text: Record<Lang, string> }[] = [
   {
     date: "2026.11",
     text: {
-      en: "Iterating on Alarobia (3D customization) and Araho (local-first time-blocking).",
-      fr: "Itérations sur Alarobia (personnalisation 3D) et Araho (time-blocking local-first).",
+      en: "Iterating on Alarobia (3D customization), Henoy (native music), and Jereo (low-bandwidth WebRTC).",
+      fr: "Itérations sur Alarobia (personnalisation 3D), Henoy (musique native) et Jereo (WebRTC bas débit).",
     },
   },
 ];
