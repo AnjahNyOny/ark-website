@@ -6,7 +6,7 @@
     "onlyBuiltDependencies": ["esbuild", "sharp"]
   },
   "engines": {
-    "node": ">=26"
+    "node": ">=22"
   },
   "scripts": {
     "dev": "turbo run dev --filter=@ark/web",
@@ -17,6 +17,8 @@
     "db:down": "docker compose down",
     "db:generate": "pnpm --filter @ark/db generate",
     "db:migrate": "pnpm --filter @ark/db migrate",
+    "db:push": "pnpm --filter @ark/db push",
+    "db:seed": "pnpm --filter @ark/db seed",
     "db:studio": "pnpm --filter @ark/db studio"
   },
   "devDependencies": {

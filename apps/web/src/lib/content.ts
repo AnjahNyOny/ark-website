@@ -1,4 +1,4 @@
-import { demos as demosTable, desc, eq, getDb, projects as projectsTable } from "@ark/db";
+import { asc, demos as demosTable, getDb, inArray, projects as projectsTable } from "@ark/db";
 import type { Lang } from "./i18n";
 
 export type AppMarkId =
@@ -360,23 +360,23 @@ export async function getProjects(): Promise<SiteProject[]> {
     const rows = await db
       .select()
       .from(projectsTable)
-      .where(eq(projectsTable.status, "live"))
-      .orderBy(desc(projectsTable.featured), projectsTable.sortOrder);
+      .where(inArray(projectsTable.status, ["live", "building"]))
+      .orderBy(asc(projectsTable.sortOrder));
     if (rows.length === 0) return FALLBACK_PROJECTS;
     return rows.map((r, i) => ({
       slug: r.slug,
       code: String(i + 1).padStart(2, "0"),
       title: r.title,
-      year: String((r.publishedAt ?? r.createdAt).getFullYear()),
-      category: { en: "Project", fr: "Projet" },
-      summary: { en: r.summary ?? "", fr: r.summary ?? "" },
-      idea: { en: r.summary ?? "", fr: r.summary ?? "" },
-      craft: { en: "", fr: "" },
-      stack: [],
+      year: r.year,
+      category: { en: r.categoryEn, fr: r.categoryFr },
+      summary: { en: r.summaryEn, fr: r.summaryFr },
+      idea: { en: r.ideaEn, fr: r.ideaFr },
+      craft: { en: r.craftEn, fr: r.craftFr },
+      stack: r.stack,
       status: r.status === "archived" ? "archived" : r.status === "building" ? "building" : "live",
       liveUrl: r.liveUrl,
       repoUrl: r.repoUrl,
-      visual: pickMark(r.slug, PROJECT_MARKS, i),
+      visual: pickMark(r.mark || r.slug, PROJECT_MARKS, i),
     }));
   } catch {
     return FALLBACK_PROJECTS;
@@ -392,18 +392,22 @@ export async function getDemos(): Promise<SiteDemo[]> {
   const db = getDb();
   if (!db) return FALLBACK_DEMOS;
   try {
-    const rows = await db.select().from(demosTable).where(eq(demosTable.status, "live"));
+    const rows = await db
+      .select()
+      .from(demosTable)
+      .where(inArray(demosTable.status, ["live", "building"]))
+      .orderBy(asc(demosTable.sortOrder));
     if (rows.length === 0) return FALLBACK_DEMOS;
     return rows.map((r, i) => ({
       slug: r.slug,
       code: `D-${String(i + 1).padStart(2, "0")}`,
       title: r.title,
       kind: r.kind,
-      runtime: r.stack.join(" · ") || (r.kind === "external" ? "Container" : "Embedded"),
-      summary: { en: r.summary ?? "", fr: r.summary ?? "" },
+      runtime: r.runtime || r.stack.join(" · ") || (r.kind === "external" ? "Container" : "Embedded"),
+      summary: { en: r.summaryEn, fr: r.summaryFr },
       url: r.url,
       status: r.status === "building" ? "building" : "live",
-      mark: pickMark(r.slug, DEMO_MARKS, i),
+      mark: pickMark(r.mark || r.slug, DEMO_MARKS, i),
     }));
   } catch {
     return FALLBACK_DEMOS;

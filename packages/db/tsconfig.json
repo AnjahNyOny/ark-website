@@ -1,5 +1,5 @@
 {
   "extends": "@ark/config/tsconfig.base.json",
-  "compilerOptions": { "types": ["node"] },
+  "compilerOptions": { "types": ["node"], "allowImportingTsExtensions": true },
   "include": ["src", "drizzle.config.ts"]
 }
